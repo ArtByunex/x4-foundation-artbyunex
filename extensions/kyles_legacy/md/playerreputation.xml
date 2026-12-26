@@ -1,18 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <diff>
-  <!-- v026: переносим пороги званий. Уровень 'member' (звание ceremonyfriend, «друг») сдвинут с +0.10 на +0.50 (+27),
-       уровень 'ally' (звание ceremonyally, «союзник») — с +0.50 на +1.00 (+30, максимум).
-       Церемонии повышения на новых границах сохранены, чтобы штатный CalculateLicences выдавал звания
-       и лицензии с precursor="ceremonyfriend"/"ceremonyally". Уровень 'friendly' на +0.01 теперь без церемонии. -->
+  <!-- v026: пороги званий — member +0.50 («друг»), ally +1.00 («союзник») -->
   <replace sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']/@exact">[ [ -1.00, -0.10, true, true, 'enemy', false, null, null, [], [] ], [ -0.10, -0.01, false, true, 'unfriendly', false, null, null, [], [{30003,2004}, {30003,2016}, {30003,2009}]], [ -0.01, +0.01, false, false, 'neutral', false, null, {30003,2005}, [{30003,1004}, {30003,1016}, {30003,1009}], []], [ +0.01, +0.50, true, false, 'friendly', false, {30003,1005}, {30003,2006}, [], []], [ +0.50, +1.00, true, false, 'member', true, {30003,1006}, null, [], [{30003,2023}]], [ +1.00, +1.00, true, true, 'ally', true, null, null, [{30003,1023}], [] ] ]</replace>
 
-  <!-- Creative Start: при запуске TrackPlayerReputation пересчитываем лицензии и звания всех фракций из md.$FactionData
-       через штатный CalculateLicences. Выдача идёт по canholdlicence (minrelation из libraries/factions.xml и precursor),
-       поэтому при уже установленных стартовых отношениях звания присваиваются только начиная с +0.50 («друг»)
-       и +1.00 («союзник»). Уже выданные лицензии CalculateLicences пропускает. -->
+  <!-- v026: при старте снимаем звания ниже порога отношения и лицензии вне canholdlicence, затем выдаём доступное -->
   <add sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']" pos="after">
     <do_for_each name="$Faction" in="md.$FactionData">
-      <include_actions ref="CalculateLicences" comment="input: $Faction; выдача лицензий и званий по canholdlicence"/>
+      <set_value name="$kl_rel" exact="$Faction.relationto.{faction.player}"/>
+      <debug_text text="'KL v026 %s rel=%s canfriend=%s canally=%s hasfriend=%s hasally=%s'.[$Faction.name, $kl_rel, faction.player.canholdlicence.ceremonyfriend.{$Faction}, faction.player.canholdlicence.ceremonyally.{$Faction}, faction.player.haslicence.ceremonyfriend.{$Faction}, faction.player.haslicence.ceremonyally.{$Faction}]"/>
+      <do_if value="$kl_rel lt 0.5 and faction.player.haslicence.ceremonyfriend.{$Faction}">
+        <remove_licence faction="faction.player" licencefaction="$Faction" type="ceremonyfriend"/>
+      </do_if>
+      <do_if value="$kl_rel lt 1.0 and faction.player.haslicence.ceremonyally.{$Faction}">
+        <remove_licence faction="faction.player" licencefaction="$Faction" type="ceremonyally"/>
+      </do_if>
+      <create_list name="$kl_remove"/>
+      <do_all exact="faction.player.heldlicences.count" counter="$i">
+        <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
+        <do_if value="($kl_licence.faction == $Faction) and not faction.player.canholdlicence.{$kl_licence}">
+          <append_to_list name="$kl_remove" exact="$kl_licence"/>
+        </do_if>
+      </do_all>
+      <do_for_each name="$kl_licence" in="$kl_remove">
+        <remove_licence licence="$kl_licence"/>
+      </do_for_each>
+      <include_actions ref="CalculateLicences"/>
     </do_for_each>
   </add>
 </diff>
