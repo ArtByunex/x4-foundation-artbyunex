@@ -126,6 +126,8 @@
 - Тест творческого старта (+20): лицензии доступны как в ванили. В `x4debug.txt` ошибка `md.$FactionData` в `TrackPlayerReputation`: `FactionDB::Import` выдаёт звания по ванильным порогам, пересчёт по `md.$FactionData` на старте не выполняется.
 - `md/playerreputation.xml`: блок по `md.$FactionData` удалён; добавлен отложенный cue `KL_StartLicenceFix` (5с) — снимает звания при отношении ниже 0.5/1.0 и лицензии вне `canholdlicence`.
 - Диагностика удалений `KL v026` в `x4debug.txt`.
+- Базовые корабли/оборудование (`generaluseship`/`generaluseequipment` без `precursor`, `minrelation="-0.01"`) были доступны с нейтральной репутации — отсюда открытые S-разведчики и гражданские корабли на +20.
+- `libraries/factions.xml`: `minrelation` лицензий `generaluseship`/`generaluseequipment` установлен в 0.5 (+27) для всех фракций, у которых есть эти лицензии (11 базовых + boron, court, freesplit, kaori, loanshark, pioneers, scavenger, split, terran, yaki). Пороги подтверждены UI-картой из DLC-файлов: 0.5=+27, 1.0=+30.
 
 
 
