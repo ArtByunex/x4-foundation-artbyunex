@@ -3,28 +3,37 @@
   <!-- v026: пороги званий — member +0.50 («друг»), ally +1.00 («союзник») -->
   <replace sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']/@exact">[ [ -1.00, -0.10, true, true, 'enemy', false, null, null, [], [] ], [ -0.10, -0.01, false, true, 'unfriendly', false, null, null, [], [{30003,2004}, {30003,2016}, {30003,2009}]], [ -0.01, +0.01, false, false, 'neutral', false, null, {30003,2005}, [{30003,1004}, {30003,1016}, {30003,1009}], []], [ +0.01, +0.50, true, false, 'friendly', false, {30003,1005}, {30003,2006}, [], []], [ +0.50, +1.00, true, false, 'member', true, {30003,1006}, null, [], [{30003,2023}]], [ +1.00, +1.00, true, true, 'ally', true, null, null, [{30003,1023}], [] ] ]</replace>
 
-  <!-- v026: при старте снимаем звания ниже порога отношения и лицензии вне canholdlicence, затем выдаём доступное -->
-  <add sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']" pos="after">
-    <do_for_each name="$Faction" in="md.$FactionData">
-      <set_value name="$kl_rel" exact="$Faction.relationto.{faction.player}"/>
-      <debug_text text="'KL v026 %s rel=%s canfriend=%s canally=%s hasfriend=%s hasally=%s'.[$Faction.name, $kl_rel, faction.player.canholdlicence.ceremonyfriend.{$Faction}, faction.player.canholdlicence.ceremonyally.{$Faction}, faction.player.haslicence.ceremonyfriend.{$Faction}, faction.player.haslicence.ceremonyally.{$Faction}]"/>
-      <do_if value="$kl_rel lt 0.5 and faction.player.haslicence.ceremonyfriend.{$Faction}">
-        <remove_licence faction="faction.player" licencefaction="$Faction" type="ceremonyfriend"/>
-      </do_if>
-      <do_if value="$kl_rel lt 1.0 and faction.player.haslicence.ceremonyally.{$Faction}">
-        <remove_licence faction="faction.player" licencefaction="$Faction" type="ceremonyally"/>
-      </do_if>
-      <create_list name="$kl_remove"/>
-      <do_all exact="faction.player.heldlicences.count" counter="$i">
-        <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
-        <do_if value="($kl_licence.faction == $Faction) and not faction.player.canholdlicence.{$kl_licence}">
-          <append_to_list name="$kl_remove" exact="$kl_licence"/>
-        </do_if>
-      </do_all>
-      <do_for_each name="$kl_licence" in="$kl_remove">
-        <remove_licence licence="$kl_licence"/>
-      </do_for_each>
-      <include_actions ref="CalculateLicences"/>
-    </do_for_each>
+  <!-- v026: после старта снимаем звания ниже порога отношения и лицензии вне canholdlicence -->
+  <add sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/cues/cue[@name='PromotionMission']" pos="after">
+    <cue name="KL_StartLicenceFix" instantiate="true">
+      <delay exact="5s"/>
+      <actions>
+        <create_list name="$kl_remove"/>
+        <do_all exact="faction.player.heldlicences.count" counter="$i">
+          <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
+          <do_if value="$kl_licence.type == 'ceremonyfriend' or $kl_licence.type == 'ceremonyally'">
+            <set_value name="$kl_rel" exact="$kl_licence.faction.relationto.{faction.player}"/>
+            <do_if value="($kl_licence.type == 'ceremonyfriend' and $kl_rel lt 0.5) or ($kl_licence.type == 'ceremonyally' and $kl_rel lt 1.0)">
+              <append_to_list name="$kl_remove" exact="$kl_licence"/>
+            </do_if>
+          </do_if>
+        </do_all>
+        <do_for_each name="$kl_licence" in="$kl_remove">
+          <debug_text text="'KL v026 remove rank %s'.[$kl_licence.type]"/>
+          <remove_licence licence="$kl_licence"/>
+        </do_for_each>
+        <create_list name="$kl_remove2"/>
+        <do_all exact="faction.player.heldlicences.count" counter="$i">
+          <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
+          <do_if value="not faction.player.canholdlicence.{$kl_licence}">
+            <debug_text text="'KL v026 remove licence %s (%s)'.[$kl_licence.type, $kl_licence.faction.name]"/>
+            <append_to_list name="$kl_remove2" exact="$kl_licence"/>
+          </do_if>
+        </do_all>
+        <do_for_each name="$kl_licence" in="$kl_remove2">
+          <remove_licence licence="$kl_licence"/>
+        </do_for_each>
+      </actions>
+    </cue>
   </add>
 </diff>
