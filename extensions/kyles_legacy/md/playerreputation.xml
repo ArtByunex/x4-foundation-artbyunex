@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- v026: переносим пороги званий. Уровень 'member' (звание ceremonyfriend, «друг») сдвинут с +0.10 на +0.50 (+27),
+       уровень 'ally' (звание ceremonyally, «союзник») — с +0.50 на +1.00 (+30, максимум).
+       Церемонии повышения на новых границах сохранены, чтобы штатный CalculateLicences выдавал звания
+       и лицензии с precursor="ceremonyfriend"/"ceremonyally". Уровень 'friendly' на +0.01 теперь без церемонии. -->
+  <replace sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']/@exact">[ [ -1.00, -0.10, true, true, 'enemy', false, null, null, [], [] ], [ -0.10, -0.01, false, true, 'unfriendly', false, null, null, [], [{30003,2004}, {30003,2016}, {30003,2009}]], [ -0.01, +0.01, false, false, 'neutral', false, null, {30003,2005}, [{30003,1004}, {30003,1016}, {30003,1009}], []], [ +0.01, +0.50, true, false, 'friendly', false, {30003,1005}, {30003,2006}, [], []], [ +0.50, +1.00, true, false, 'member', true, {30003,1006}, null, [], [{30003,2023}]], [ +1.00, +1.00, true, true, 'ally', true, null, null, [{30003,1023}], [] ] ]</replace>
+
+  <!-- Creative Start: при запуске TrackPlayerReputation пересчитываем лицензии и звания всех фракций из md.$FactionData
+       через штатный CalculateLicences. Выдача идёт по canholdlicence (minrelation из libraries/factions.xml и precursor),
+       поэтому при уже установленных стартовых отношениях звания присваиваются только начиная с +0.50 («друг»)
+       и +1.00 («союзник»). Уже выданные лицензии CalculateLicences пропускает. -->
+  <add sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']" pos="after">
+    <do_for_each name="$Faction" in="md.$FactionData">
+      <include_actions ref="CalculateLicences" comment="input: $Faction; выдача лицензий и званий по canholdlicence"/>
+    </do_for_each>
+  </add>
+</diff>
