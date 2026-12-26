@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_lockbox_looting">
+  <cues>
+    <cue name="Lockbox_Looting" instantiate="true" checkinterval="10s">
+      <conditions>
+        <check_value value="player.ship.exists"/>
+        <check_value value="player.ship.isplayerowned"/>
+        <!-- Во время ручного сканирования автоматический подбор отключён. -->
+        <check_value value="player.activity != activity.scan"/>
+        <!-- На хайвеях проверка не выполняется. -->
+        <check_value value="not player.zone.isclass.highway"/>
+      </conditions>
+      <actions>
+        <!-- Дальность подбора зависит от класса корабля игрока. -->
+        <do_if value="player.ship.isclass.[class.ship_xs] or player.ship.isclass.[class.ship_s]">
+          <set_value name="$range" exact="4000"/>
+        </do_if>
+        <do_elseif value="player.ship.isclass.[class.ship_m] or player.ship.isclass.[class.ship_l]">
+          <set_value name="$range" exact="8000"/>
+        </do_elseif>
+        <do_elseif value="player.ship.isclass.[class.ship_xl]">
+          <set_value name="$range" exact="12000"/>
+        </do_elseif>
+        <do_else>
+          <set_value name="$range" exact="4000"/>
+        </do_else>
+
+        <!-- Ищем выпавшие контейнеры в секторе игрока. -->
+        <create_list name="$drops"/>
+        <find_object name="$drops" space="player.sector" class="class.collectable" multiple="true">
+          <match_distance object="player.ship" max="$range"/>
+        </find_object>
+
+        <do_all exact="$drops.count" counter="$di">
+          <set_value name="$drop" exact="$drops.{$di}"/>
+
+          <!-- Ракеты подбираются только при наличии свободного места. -->
+          <do_if value="$drop.isclass.collectableammo">
+            <do_if value="$drop.ammo.macro.isclass.missile and player.ship.ammostorage.missile.free">
+              <collect_drop object="player.ship" drop="$drop"/>
+            </do_if>
+          </do_if>
+          <!-- Деньги подбираются без проверки грузового отсека. -->
+          <do_elseif value="@$drop.money and $drop.money gt 0">
+            <collect_drop object="player.ship" drop="$drop"/>
+          </do_elseif>
+          <do_else>
+            <set_value name="$allow" exact="true"/>
+            <set_value name="$wares" exact="$drop.wares.list"/>
+
+            <!-- Проверяем весь состав контейнера до попытки подбора. -->
+            <do_all exact="$wares.count" counter="$wi">
+              <do_if value="$wares.{$wi}.isammo">
+                <!-- Деплои не подбираем автоматически. -->
+                <do_if value="$wares.{$wi}.isdeployable">
+                  <set_value name="$allow" exact="false"/>
+                  <break/>
+                </do_if>
+                <!-- Контрмеры требуют свободного места в соответствующем хранилище. -->
+                <do_elseif value="$wares.{$wi}.objectmacro.isclass.countermeasure and not player.ship.ammostorage.countermeasure.free">
+                  <set_value name="$allow" exact="false"/>
+                  <break/>
+                </do_elseif>
+                <!-- Любые остальные боеприпасы требуют свободного места. -->
+                <do_elseif value="not player.ship.ammostorage.{$wares.{$wi}}.free">
+                  <set_value name="$allow" exact="false"/>
+                  <break/>
+                </do_elseif>
+              </do_if>
+              <do_elseif value="not $wares.{$wi}.isinventory and not player.ship.cargo.{$wares.{$wi}}.free">
+                <!-- Для обычных грузов требуется свободное место в трюме. -->
+                <set_value name="$allow" exact="false"/>
+                <break/>
+              </do_elseif>
+            </do_all>
+
+            <!-- Пустые или неподходящие контейнеры не подбираем. -->
+            <do_if value="$allow and ($wares.count gt 0)">
+              <collect_drop object="player.ship" drop="$drop"/>
+            </do_if>
+          </do_else>
+        </do_all>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

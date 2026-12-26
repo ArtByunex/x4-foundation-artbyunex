@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/gamestarts">
+    <gamestart id="kyles_legacy_start" name="{990000,1}" description="{990000,2}" image="kyles_legacy_cover" group="1">
+      <type name="{990000,3}" description="{990000,4}" />
+      <!-- Оригинальная стартовая позиция мода: Шпоры Дикаря 1. Временно отключена. -->
+      <!-- Исходная позиция отключена: <location galaxy="xu_ep2_universe_macro" sector="cluster_112_sector001_macro"> <position x="-80000" y="0" z="80000" /> <rotation yaw="0" pitch="0" roll="0" /> </location> -->
+      <!-- Тестовая позиция: Алая Звезда, 50 км от штаб-квартиры (X=-50000, Y=0, Z=30000). -->
+      <location galaxy="xu_ep2_universe_macro" sector="cluster_740_sector001_macro">
+        <position x="-100000" y="0" z="30000" />
+        <rotation yaw="0" pitch="0" roll="0" />
+      </location>
+      <player macro="character_yaki_customgamestart_male_macro" money="500000000" name="{990000,5}">
+        <ship macro="ship_yak_m_corvette_01_a_macro">
+          <loadout>
+            <macros>
+              <engine macro="engine_ter_m_travel_01_mk3_macro" path="../con_engine_01" />
+              <shield macro="shield_ter_m_virtual_01_mk3_macro" path="../con_shield_front_l" />
+              <shield macro="shield_ter_m_virtual_01_mk3_macro" path="../con_shield_front_r" />
+              <weapon macro="weapon_ter_m_laser_02_mk1_macro" path="../con_primaryweapon_01" />
+              <weapon macro="weapon_ter_m_laser_01_mk2_macro" path="../con_primaryweapon_02" />
+              <weapon macro="weapon_ter_m_laser_01_mk2_macro" path="../con_primaryweapon_03" />
+              <weapon macro="weapon_ter_m_laser_01_mk2_macro" path="../con_primaryweapon_04" />
+              <weapon macro="weapon_ter_m_laser_02_mk1_macro" path="../con_primaryweapon_05" />
+              <turret macro="turret_ter_m_laser_03_mk1_macro" path="../con_turret_l01" />
+              <turret macro="turret_ter_m_laser_03_mk1_macro" path="../con_turret_r01" />
+            </macros>
+            <ammunition>
+              <ammunition macro="weapon_gen_mine_03_macro" exact="5" />
+              <ammunition macro="eq_arg_satellite_02_macro" exact="50" />
+              <ammunition macro="countermeasure_flares_01_macro" exact="8" />
+            </ammunition>
+            <software>
+              <software ware="software_dockmk2" />
+              <software ware="software_scannerlongrangemk2" />
+              <software ware="software_scannerobjectmk2" />
+              <software ware="software_trademk1" />
+            </software>
+            <virtualmacros>
+              <thruster macro="thruster_gen_m_combat_01_mk3_macro" />
+            </virtualmacros>
+            <crew>
+              <crew role="service" exact="0" />
+              <crew role="marine" exact="0" />
+            </crew>
+          </loadout>
+        </ship>
+        <inventory>
+          <ware ware="weapon_gen_spacesuit_repairlaser_01_mk1" amount="1" />
+          <ware ware="software_scannerobjectmk3" amount="1" />
+          <!-- Компоненты для исследования СУВ: выдаются игроку только для тестирования. -->
+          <ware ware="inv_damagedsingularityengine" amount="1" />
+          <ware ware="inv_fluxcapacitor" amount="1" />
+          <ware ware="inv_programmablefieldarray" amount="1" />
+        </inventory>
+        <theme paint="painttheme_player_01" />
+
+        <!-- Штатные базовые исследования ванильного старта. -->
+        <research>
+          <ware ware="research_radioreceiver" />
+          <ware ware="research_sensorbooster" />
+          <ware ware="research_tradeinterface" />
+          <ware ware="research_teleportation" />
+          <ware ware="research_module_welfare_1" />
+          <ware ware="research_module_welfare_2" />
+          <ware ware="research_mod_ship_mk1" />
+          <ware ware="research_mod_engine_mk1" />
+          <ware ware="research_mod_shield_mk1" />
+          <ware ware="research_mod_weapon_mk1" />
+        </research>
+        <encyclopedia>
+          <entry type="warebasket" ref="research_gamestart_common"/>
+        </encyclopedia>
+
+      </player>
+
+      <universe seed="3365923030">
+        <factions>
+          <relations>
+            <!-- Стартовые отношения с фракциями. -->
+            <relation faction="yaki" otherfaction="player" relation="0.1" />
+            <relation faction="court" otherfaction="player" relation="0.1" />
+            <relation faction="criminal" otherfaction="player" relation="0.1" />
+            <relation faction="argon" otherfaction="player" relation="0.1" />
+            <relation faction="outlaw" otherfaction="player" relation="0.1" />
+            <relation faction="antigone" otherfaction="player" relation="0.1" />
+            <relation faction="fallensplit" otherfaction="player" relation="-0.1" />
+            <relation faction="pioneers" otherfaction="player" relation="0.1" />
+            <relation faction="freesplit" otherfaction="player" relation="0.1" />
+            <relation faction="holyorderfanatic" otherfaction="player" relation="0.1" />
+            <relation faction="split" otherfaction="player" relation="0.1" />
+            <relation faction="holyorder" otherfaction="player" relation="-1.0" />
+            <relation faction="scaleplate" otherfaction="player" relation="-0.0032" />
+            <relation faction="xenon" otherfaction="player" relation="-1" />
+            <relation faction="ministry" otherfaction="player" relation="0.1" />
+            <relation faction="loanshark" otherfaction="player" relation="0.1" />
+            <relation faction="paranid" otherfaction="player" relation="-1.0" />
+            <relation faction="buccaneers" otherfaction="player" relation="-1.0" />
+            <relation faction="terran" otherfaction="player" relation="0.1" />
+            <relation faction="hatikvah" otherfaction="player" relation="0.0" />
+          </relations>
+        </factions>
+        <stories>
+          <!-- <story ref="story_envoy" state="1" /> — Посланник завершён на старте -->
+          <story ref="story_timelines_quettanaut" state="1" comment="Квест Кветтанавта завершён в StoryState старта; Бабушка не изменяется." />
+          <story ref="story_split_court_complete" state="1" comment="Квест завершение победы в DLC Split; ванильный Story_Split применяет финальные эффекты." />
+          <story ref="story_paranid_esc_3" state="1" comment="Квест завершение эскалации Паранидов; ванильный Story_Paranid применяет финальные дипломатические эффекты." />
+        </stories>
+      </universe>
+    </gamestart>
+  </add>
+</diff>

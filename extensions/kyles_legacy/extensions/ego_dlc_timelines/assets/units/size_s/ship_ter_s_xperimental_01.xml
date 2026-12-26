@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Ограничиваем штатные слоты оборудования уникальным тегом -->
+  <replace sel="/components/component/connections/connection[@name='con_engine_01']/@tags">engine small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_engine_02']/@tags">engine small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_shield_01']/@tags">shield ship_ter_s_xperimental_01 small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_weapon_01']/@tags">weapon combat platformcollision ship_ter_s_xperimental_01 small symmetry symmetry_left symmetry_1 quantum</replace>
+  <!--<replace sel="/components/component/connections/connection[@name='con_weapon_02']/@tags">weapon combat platformcollision ship_ter_s_xperimental_01 small symmetry symmetry_left symmetry_2 quantum</replace>-->
+  <replace sel="/components/component/connections/connection[@name='con_weapon_02']/@tags">weapon component missile small symmetry symmetry_left symmetry_3 advanced</replace>
+  <replace sel="/components/component/connections/connection[@name='con_weapon_05']/@tags">weapon component missile small symmetry symmetry_right symmetry_3 advanced</replace>
+  <!--<replace sel="/components/component/connections/connection[@name='con_weapon_05']/@tags">weapon combat platformcollision ship_ter_s_xperimental_01 small symmetry symmetry_right symmetry_2 quantum</replace>-->
+  <replace sel="/components/component/connections/connection[@name='con_weapon_06']/@tags">weapon combat platformcollision ship_ter_s_xperimental_01 small symmetry symmetry_right symmetry_1 quantum</replace>
+  <!-- Удаляем ракетную установку и два слота орудий -->
+  <remove sel="/components/component/connections/connection[@name='con_missilelauncher_01']" />
+  <remove sel="/components/component/connections/connection[@name='con_weapon_03']" />
+  <remove sel="/components/component/connections/connection[@name='con_weapon_04']" />
+  <!-- Добавляется один щит -->
+  <add sel="/components/component/connections">
+    <connection name="con_shield_02" tags="shield ship_ter_s_xperimental_01 small quantum">
+      <offset>
+        <position x="0.001508713" y="2.362079" z="-3.491795" />
+      </offset>
+    </connection>
+  </add>
+  <!-- Замена кресла пилота на земное. -->
+  <replace sel="//parts/part[@name='part_chair_01']/@ref">interiors_gen_chair_01.part_chair_01</replace>
+  <replace sel="//parts/part[@name='part_chair_02']/@ref">interiors_gen_chair_01.part_chair_02</replace>
+  <replace sel="//parts/part[@name='part_chair_03']/@ref">interiors_gen_chair_01.part_chair_03</replace>
+  <replace sel="//parts/part[@name='part_chair_04']/@ref">interiors_gen_chair_01.part_chair_04</replace>
+  <replace sel="//parts/part[@name='part_chair_05']/@ref">interiors_gen_chair_01.part_chair_05</replace>
+  <replace sel="//parts/part[@name='part_chair_06']/@ref">interiors_gen_chair_01.part_chair_06</replace>
+  <replace sel="//parts/part[@name='part_chair_07']/@ref">interiors_gen_chair_01.part_chair_07</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qx)[1]">0</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qy)[1]">1</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qz)[1]">0</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qw)[1]">0</replace>
+</diff>

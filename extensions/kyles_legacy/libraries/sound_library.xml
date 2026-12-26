@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+    <add sel="/soundlibrary">
+        <!-- Импульсная пушка Спарк -->
+        <sound id="weapon_spark" description="Spark gatling" repeat="1" is3d="1" preload="0">
+            <sample start="extensions\kyles_legacy\sfx\weapons\mg\spark"/>
+            <volume start="0.5" distance="1"/>
+            <effects>
+                <fade out="0.1"/>
+                <filter mode="lowpass" distance="10">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.3" volume="0.5"/>
+                        <point distance="0.6" volume="0.1"/>
+                        <point distance="1.0" volume="0.05"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+        <sound id="wpn_spark_startshooting" description="Spark start shooting" repeat="1" is3d="1" preload="1">
+            <sample start="extensions\kyles_legacy\sfx\weapons\mg\spark-start"/>
+            <volume start="0.5" distance="1"/>
+        </sound>
+        <sound id="wpn_spark_stopshooting" description="Spark stop shooting" repeat="1" is3d="1" preload="1">
+            <sample start="extensions\kyles_legacy\sfx\weapons\mg\spark-stop"/>
+            <volume start="0.3" distance="1"/>
+        </sound>
+
+        <!-- Импульсная турель Хирон -->
+        <sound id="turret_l_chiron" description="Muzzle turret L sound Chiron" repeat="1" is3d="1" preload="1">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_01"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_02"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_03"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_04"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_05"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_chiron_06"/>
+            </sample>
+            <volume start="1.5" distance="10"/>
+            <effects>
+                <filter mode="lowpass" distance="10">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.25" volume="0.75"/>
+                        <point distance="0.5" volume="0.5"/>
+                        <point distance="1.0" volume="0.1"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+        <!-- Попадание снаряда Хирон -->
+        <sound id="impact_chiron_large" description="Impact Large sound Chiron" repeat="1" is3d="1" preload="0">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\impact_chiron_large_01"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\impact_chiron_large_02"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\impact_chiron_large_03"/>
+            </sample>
+            <volume start="10" distance="10"/>
+            <pitch start="0.95" end="1.05" />
+            <concurrency limit="4" />
+            <effects>
+                <filter mode="lowpass" distance="5">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.25" volume="0.75"/>
+                        <point distance="0.5" volume="0.5"/>
+                        <point distance="0.75" volume="0.25"/>
+                        <point distance="1.0" volume="0.01"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+        <sound id="impact_chiron_middle" description="Impact Middle sound Chiron" repeat="1" is3d="1" preload="0">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\impact_chiron_middle"/>
+            </sample>
+            <volume start="5" distance="10"/>
+        </sound>
+
+        <!-- Импульсная турель Халк -->
+        <sound id="turret_l_hulk" description="Muzzle turret L sound Caldera" repeat="1" is3d="1" preload="1">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_hulk_01"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_hulk_02"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_hulk_03"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_hulk_04"/>
+            </sample>
+            <volume start="2.5" distance="10"/>
+            <effects>
+                <filter mode="lowpass" distance="10">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.25" volume="0.75"/>
+                        <point distance="0.5" volume="0.5"/>
+                        <point distance="1.0" volume="0.1"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+
+        <!-- Импульсная турель Стилет -->
+        <sound id="turret_m_stilet" description="Muzzle turret M sound Stilet" repeat="1" is3d="1" preload="1">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_stilet_01"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_stilet_02"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_stilet_03"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\turret\turret_stilet_04"/>
+            </sample>
+            <volume start="2.0" distance="10"/>
+            <effects>
+                <filter mode="lowpass" distance="10">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.25" volume="0.5"/>
+                        <point distance="0.5" volume="0.1"/>
+                        <point distance="1.0" volume="0.001"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+
+        <!-- Выпуск ракеты -->
+        <sound id="missile_launch" description="Muzzle missile launch" repeat="1" is3d="1" preload="1">
+            <sample selection="random">
+                <select start="extensions\kyles_legacy\sfx\weapons\missile\missile_launch_01"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\missile\missile_launch_02"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\missile\missile_launch_03"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\missile\missile_launch_04"/>
+                <select start="extensions\kyles_legacy\sfx\weapons\missile\missile_launch_05"/>
+            </sample>
+            <volume start="1.0" distance="10"/>
+            <effects>
+                <filter mode="lowpass" distance="10">
+                    <distancecurve>
+                        <point distance="0.0" volume="1.0"/>
+                        <point distance="0.25" volume="0.75"/>
+                        <point distance="0.5" volume="0.5"/>
+                        <point distance="1.0" volume="0.1"/>
+                    </distancecurve>
+                </filter>
+            </effects>
+        </sound>
+    </add>
+</diff>

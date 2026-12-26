@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <add sel="/effects">
+    <!-- Импульсная пушка Спарк -->
+      <effect name="muzzle_spark" alignment="object">
+        <elements>
+          <element id="1" ref="dummyemitter_up_macro" forkeffect="gatling_muzzle_smoke_01" alignment="object" duration="0.5" minscale="0.2" maxscale="0.20" forklod="none"/>
+          <element id="2" ref="muzzle_gen_s_gatling_01_mk1_macro" duration="0.05" minscale="0.1" maxscale="0.20"/>
+          <element id="3" ref="impact_light_orange_macro" duration="0.1"  minscale="1.0" maxscale="1.0"/>
+        </elements>
+      </effect>
+      <effect name="startshooting_spark" alignment="object" emitterspace="zone">
+        <elements>
+          <element id="1" ref="effect_dummy_macro" duration="1">
+            <sound ref="wpn_spark_startshooting"/>
+          </element>
+        </elements>
+      </effect>
+      <effect name="stopshooting_spark" alignment="object" emitterspace="zone">
+        <elements>
+          <element id="1" ref="effect_dummy_macro" duration="1">
+            <sound ref="wpn_spark_stopshooting"/>
+          </element>
+        </elements>
+      </effect>
+      <effect name="impact_spark" alignment="normal">
+        <elements>
+          <element id="3" ref="dummyemitter_macro" forkeffect="shotgun_impact_smoke_01" alignment="object" duration="2.0" minscale="0.5" maxscale="0.5" forklod="mediumeffect"/>
+          <element id="4" ref="dummyemitter_macro" forkeffect="missile_explo_part1"  alignment="random" duration="2.0" minscale="0.5" maxscale="0.5" forklod="mediumeffect"/>
+          <element id="5" ref="dummyemitter_macro" forkeffect="sparkcloud"           alignment="random" duration="5.0" minscale="0.8" maxscale="1.0" forklod="mediumeffect"/>
+          <!-- Sound -->
+          <element id="6" ref="effect_dummy_macro" duration="4.0" emitterspace="local">
+            <sound ref="signal_leak_discharge"/>
+          </element>
+          <element id="7" ref="effect_dummy_macro" duration="6.6">
+            <sound ref="explosion_medium"/>
+          </element>
+          <element id="8" ref="effect_dummy_macro" duration="3.0">
+            <sound ref="explosion_medium_lp"/>
+          </element>
+        </elements>
+      </effect>
+
+      <!-- Эффекты снаряда Хирон -->
+      <effect name="muzzle_chiron" alignment="object">
+        <elements>
+          <!-- Вспышка выстрела -->
+          <element id="1" ref="chiron_muzzle_pulse_macro" duration="0.1" fadeout="0.05"/>
+          <!-- Sound -->
+          <element id="2" ref="effect_dummy_macro" forkeffect="none" duration="2.5" forkmaterial="none" forklod="mediumeffect">
+            <sound ref="turret_l_chiron" />
+          </element>
+        </elements>
+      </effect>
+
+      <effect name="impact_chiron_bigobject" alignment="object">
+        <elements>
+          <!-- Взрывная волна -->
+          <element id="1" ref="impact_bor_l_disruptor_01_mk1_macro" alignment="normal" duration="2.50" fadein="0.1" fadeout="3.0" minscale="1.5" maxscale="1.8" forklod="largeeffect"/>
+          <!-- Вторичная вспышка -->
+          <element id="2" ref="dummyemitter_macro" forkeffect="turret_l_impact01_distortion01" duration="1.0" emitterspace="zone" alignment="impact" forklod="mediumeffect"/>
+          <element id="3" ref="impact_pir_xl_laser_01_mk1_macro" duration="2.0" minscale="1" maxscale="1.5" fadeout="0.20" delay="0.3"/>
+          <!-- Sound -->
+          <element id="4" ref="effect_dummy_macro" duration="1.5">
+            <sound ref="impact_chiron_large" />
+          </element>
+        </elements>
+      </effect>
+      <effect name="impact_chiron" alignment="object">
+        <elements>
+          <!-- Взрывная волна -->
+          <element id="1" ref="impact_bor_l_disruptor_01_mk1_macro" alignment="normal" duration="2" fadein="0.1" fadeout="2.0" minscale="0.3" maxscale="0.3" forklod="mediumeffect"/>
+          <!-- Вторичная вспышка -->
+          <element id="2" ref="impact_pir_xl_laser_01_mk1_macro" duration="1.0" fadeout="0.20" minscale="0.2" maxscale="0.2" delay="0.3"/>
+          <!-- Sound -->
+          <element id="3" ref="effect_dummy_macro" duration="2.6" >
+            <sound ref="impact_chiron_middle"/>
+          </element>
+        </elements>
+      </effect>
+
+      <!-- Эффекты снаряда Халк -->
+      <effect name="muzzle_hulk" alignment="object">
+        <elements>
+          <!-- Вспышка выстрела -->
+          <element id="1" ref="hulk_muzzle_pulse_macro" duration="0.1" fadeout="0.05" />
+          <!-- Sound -->
+          <element id="2" ref="effect_dummy_macro" forkeffect="none" duration="2" forkmaterial="none" forklod="mediumeffect">
+            <sound ref="turret_l_hulk" />
+          </element>
+        </elements>
+      </effect>
+      <effect name="impact_hulk_bigobject" alignment="object">
+        <elements>
+          <!-- Основной взрыв-->
+          <element id="1" ref="dummyemitter_macro" forkeffect="explosion_fierytrail_blue" duration="2.0" fadeout="1.0" minscale="17" maxscale="18" forklod="largeeffect"/>
+          <!-- Взрывная волна -->
+          <element id="2" ref="dummyemitter_macro" forkeffect="explosion_flash_blue_01" alignment="normal" minscale="7.6" maxscale="9.6" forklod="largeeffect"/>
+          <element id="3" ref="dummyemitter_macro" forkeffect="explosion_flash_blue_01" alignment="normal" delay="0.03" minscale="7.8" maxscale="9.8" forklod="largeeffect"/>
+          <element id="4" ref="dummyemitter_macro" forkeffect="beam_impact_core01" alignment="normal" delay="0.2" duration="1.0" minscale="4" maxscale="4" forklod="largeeffect"/>
+          <!--<element id="1" ref="fx_emp_m_01_macro"   duration="2.0" minscale="0.1" maxscale="0.1" fadeout="0.1" emitterspace="local"/>
+          <element id="2" ref="missile_impact_01_medium_macro"   alignment="normal" duration="0.2" minscale="0.1" maxscale="0.1"/>
+          <element id="3" ref="dummyemitter_macro" forkeffect="punch_through_effect" alignment="object" duration="2.0" minscale="0.1" maxscale="0.1" forklod="mediumeffect"/>
+          <element id="4" ref="dummyemitter_macro" forkeffect="missile_explo_part1"  alignment="random" duration="2.0" minscale="0.1" maxscale="0.1" forklod="mediumeffect"/>-->
+          <!-- Искры синие и жёлтые -->
+          <element id="5" ref="dummyemitter_macro" forkeffect="sparkcloud" delay="1" minscale="11" maxscale="12" forklod="largeeffect"/>
+          <element id="6" ref="dummyemitter_macro" forkeffect="explosion_sparks_big" delay="2" duration="10.0" fadeout="2" minscale="14" maxscale="15" forklod="largeeffect"/>
+          <element id="7" ref="dummyemitter_macro" forkeffect="explosion_sparks_big" delay="2.1" duration="10.0" fadeout="2" minscale="14" maxscale="15" forklod="largeeffect"/>
+          <element id="8" ref="dummyemitter_macro" forkeffect="explosion_sparks_many_8sec_01" delay="1" duration="8.0" fadeout="3.0" minscale="19" maxscale="20" forklod="largeeffect"/>
+          <!-- Горение -->
+          <element id="9" ref="dummyemitter_macro" forkeffect="explosion_fierytrail" delay="2" duration="12.0" fadeout="2.0" minscale="3" maxscale="5" forklod="largeeffect"/>
+          <!-- Дым -->
+          <element id="10" ref="dummyemitter_macro" forkeffect="smoke_cloud_dark_5sec" delay="1.5" fadeout="2.0" minscale="11" maxscale="12" forklod="largeeffect"/>
+          <element id="11" ref="dummyemitter_macro" forkeffect="explosion_smoke_02" delay="4" duration="12.0" fadeout="2.0" minscale="4" maxscale="7" forklod="largeeffect"/>
+          <!-- Sound -->
+          <element id="13" ref="effect_dummy_macro" forkeffect="none" duration="3.0" forkmaterial="none" forklod="mediumeffect">
+            <sound ref="explosion_medium_lp" />
+          </element>
+        </elements>
+      </effect>
+      <effect name="impact_hulk" alignment="object">
+        <elements>
+          <!-- Основной взрыв-->
+          <element id="1" ref="dummyemitter_macro" forkeffect="explosion_fierytrail_blue" duration="1.0" minscale="6" maxscale="6" forklod="mediumeffect"/>
+          <!-- Взрывная волна -->
+          <element id="2" ref="dummyemitter_macro" forkeffect="explosion_flash_blue_01" alignment="normal" duration="1.0" minscale="2" maxscale="2" forklod="mediumeffect"/>
+          <element id="3" ref="dummyemitter_macro" forkeffect="beam_impact_core01" alignment="normal" duration="1.0" forklod="mediumeffect"/>
+          <!-- Искры синие и жёлтые -->
+          <element id="4" ref="dummyemitter_macro" forkeffect="explosion_sparkles_blue_01" duration="1.0" minscale="2" maxscale="2" forklod="mediumeffect"/>
+          <element id="5" ref="dummyemitter_macro" forkeffect="explosion_sparks_big" delay="0.5" duration="1.0" minscale="2" maxscale="2" forklod="mediumeffect"/>
+          <!-- Sound -->
+          <element id="6" ref="effect_dummy_macro" forkeffect="none" duration="6.6" forkmaterial="none" forklod="smalleffect">
+            <sound ref="explosion_medium" />
+          </element>
+        </elements>
+      </effect>
+
+      <!-- Эффекты снаряда Стилет -->
+      <effect name="muzzle_stilet" alignment="object">
+        <elements>
+          <!-- Вспышка выстрела -->
+          <element id="1" ref="stilet_muzzle_pulse_macro" duration="0.1" fadeout="0.05" />
+          <element id="2" ref="dummyemitter_up_macro" forkeffect="gatling_muzzle_smoke_01" alignment="object" duration="0.5" minscale="1.8" maxscale="2.3" delay="0.11" />
+          <!-- Sound -->
+          <element id="3" ref="effect_dummy_macro" duration="1.0">
+            <sound ref="turret_m_stilet" />
+          </element>
+        </elements>
+      </effect>
+
+      <!-- Эффекты снаряда Вектор -->
+      <effect name="muzzle_vector" alignment="object">
+        <elements>
+          <element id="1" ref="dummyemitter_up_macro" forkeffect="beam_player_muzzle_smoke01" duration="10.0" fadeout="2.0" />
+        </elements>
+      </effect>
+      <effect name="impact_vector" alignment="object">
+        <elements>
+          <!-- Основной взрыв -->
+          <element id="1" ref="dummyemitter_macro" forkeffect="beam_impact_core01" alignment="normal" duration="1.0" minscale="0.3" maxscale="0.5" forklod="mediumeffect" />
+          <!-- Sound -->
+          <element id="2" ref="effect_dummy_macro" forkeffect="none" duration="1.0">
+            <sound ref="beam_impact" />
+          </element>
+        </elements>
+      </effect>
+
+      <!-- Выпуск ракеты -->
+      <effect name="muzzle_missile_guided" alignment="object">
+        <elements>
+          <element id="1" ref="effect_dummy_macro" duration="4" >
+            <sound ref="missile_launch"/>
+          </element>
+          <element id="2" ref="effect_dummy_macro" duration="1" >
+            <force range="10" falloff="0.0">
+              <rumble>
+                <controller>
+                  <high startvalue="0.0" sustainvalue="0.1" endvalue="0.0" attackduration="0.0" sustainduration="0.2" releaseduration="0.0" />
+                </controller>
+              </rumble>
+            </force>
+          </element>
+        </elements>
+      </effect>
+  </add>
+</diff>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_freyr" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="md.xsd">
+  <cues>
+    <!-- Новый игровой старт подходит и для обычных сценариев, и для Creative Custom Game Start. -->
+    <cue name="Freyr_Setup" instantiate="false" namespace="this">
+      <conditions>
+        <check_any>
+          <event_game_started />
+          <event_universe_generated />
+        </check_any>
+      </conditions>
+      <actions>
+        <!-- Находим сектор Земля -->
+        <find_sector name="$Earth" macro="macro.cluster_104_sector001_macro" required="true" />
+
+        <!-- Находим зону, относительно которой заданы координаты Торуса -->
+        <find_zone name="$TorusZone" space="$Earth" macro="macro.zone001_cluster_104_sector001_macro" required="true" />
+
+        <!-- Создаём Фрейр у Торуса по образцу брошенных кораблей Timelines. -->
+        <create_ship name="$Freyr" macro="macro.ship_lint_carrier_freyr_macro" zone="$TorusZone">
+          <owner exact="faction.ownerless" />
+          <position x="25000" y="0" z="5000" />
+          <!-- Комплектация передаётся атрибутом ref со строкой в кавычках: ссылка на запись loadouts.xml. -->
+          <loadout ref="'kl_freyr_abandoned'" />
+          <pilot actor="null" />
+        </create_ship>
+        <!-- Сохраняет штатную механику заброшенного корабля и защиту до захвата. -->
+        <set_value name="$Hull" min="97" max="99" />
+        <set_object_hull object="$Freyr" exact="$Hull" />
+        <run_actions ref="md.LIB_Generic.RequestObjectInvincibility">
+          <param name="Object" value="$Freyr" />
+          <param name="MinHull" value="$Hull" />
+          <param name="RequesterCue" value="namespace" />
+          <param name="AllowCapturable" value="true" />
+          <param name="DebugChance" value="0" />
+        </run_actions>
+        <!-- Не позволяет NPC-пиратам захватить этот корабль. -->
+        <add_to_group groupname="global.$IgnoredAbandonedShips" object="$Freyr" />
+        <!-- Диагностика: искать в x4debug.txt строки "KL Freyr". -->
+        <debug_text text="'KL Freyr: корабль создан в зоне Торуса, комплектация kl_freyr_abandoned применена.'" />
+      </actions>
+      <cues>
+        <!-- После перехода к игроку снимает защиту корпуса от уничтожения. -->
+        <cue name="Freyr_Claimed">
+          <conditions>
+            <event_object_changed_owner object="$Freyr" owner="faction.player" />
+          </conditions>
+          <actions>
+            <run_actions ref="md.LIB_Generic.RequestObjectVulnerability">
+              <param name="Object" value="$Freyr" />
+              <param name="RequesterCue" value="namespace" />
+              <param name="DebugChance" value="0" />
+            </run_actions>
+            <debug_text text="'KL Freyr: корабль перешёл к игроку, защита корпуса снята.'" />
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+  </cues>
+</mdscript>

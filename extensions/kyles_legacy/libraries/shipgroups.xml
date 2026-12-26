@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Убирает Freyr из NPC-групп Terran/Pioneers. -->
+  <remove sel="//groups/group[@name='atf_battleship_xl']/select[@macro='ship_lint_carrier_freyr_macro']" />
+  <remove sel="//groups/group[@name='ter_carrier_xl']/select[@macro='ship_lint_carrier_freyr_macro']" />
+
+  <!-- Аргон: 80% Behemoth + 20% Агрессор. -->
+  <replace sel="/groups/group[@name='arg_destroyer_l']/select[@macro='ship_arg_l_destroyer_02_a_macro']">
+    <select macro="ship_arg_l_destroyer_02_a_macro" weight="80" />
+    <select macro="ship_arg_l_destroyer_01_a_macro" weight="20" />
+  </replace>
+
+  <!-- Антигона: 80% Behemoth + 20% Защитник. -->
+  <replace sel="/groups/group[@name='ant_destroyer_l']/select[@macro='ship_arg_l_destroyer_02_a_macro']">
+    <select macro="ship_arg_l_destroyer_02_a_macro" weight="80" />
+    <select macro="ship_arg_l_destroyer_01_b_macro" weight="20" />
+  </replace>
+
+  <!-- Телади: 80% Phoenix + 20% Агрессор. -->
+  <replace sel="/groups/group[@name='tel_destroyer_l']/select[@macro='ship_tel_l_destroyer_02_a_macro']">
+    <select macro="ship_tel_l_destroyer_02_a_macro" weight="80" />
+    <select macro="ship_tel_l_destroyer_01_a_macro" weight="20" />
+  </replace>
+
+  <!-- Министерство: отдельный пул эсминцев с Защитником. -->
+  <add sel="/groups">
+    <group name="min_destroyer_l">
+      <select macro="ship_tel_l_destroyer_02_a_macro" weight="80" />
+      <select macro="ship_tel_l_destroyer_01_b_macro" weight="20" />
+    </group>
+  </add>
+
+  <!-- Эсминцы HOP: Одиссей Агрессор и Защитник 50/50. -->
+  <replace sel="/groups/group[@name='hol_destroyer_l']/select[@macro='ship_par_l_destroyer_02_a_macro']">
+    <select macro="ship_par_l_destroyer_01_a_macro" weight="50" />
+    <select macro="ship_par_l_destroyer_01_b_macro" weight="50" />
+  </replace>
+
+  <!-- Одиссей У остаётся у GOP и Буканьеров: их группы штатно содержат только его. -->
+
+  <!-- Хтон У заменён в NPC-группах. Селектор обязан совпадать ровно с одним узлом. -->
+
+  <!-- GOP: вместо Хтон У только Хтон Защитник. -->
+  <replace sel="/groups/group[@name='par_miner_solid_l']/select[@macro='ship_par_l_miner_solid_02_a_macro']">
+    <select macro="ship_par_l_miner_solid_01_b_macro" weight="100" />
+  </replace>
+  <replace sel="/groups/group[@name='par_miner_liquid_l']/select[@macro='ship_par_l_miner_liquid_02_a_macro']">
+    <select macro="ship_par_l_miner_liquid_01_b_macro" weight="100" />
+  </replace>
+  <replace sel="/groups/group[@name='par_miner_solid_mixed']/select[@macro='ship_par_l_miner_solid_02_a_macro']">
+    <select macro="ship_par_l_miner_solid_01_b_macro" weight="25" />
+  </replace>
+  <replace sel="/groups/group[@name='par_miner_liquid_mixed']/select[@macro='ship_par_l_miner_liquid_02_a_macro']">
+    <select macro="ship_par_l_miner_liquid_01_b_macro" weight="30" />
+  </replace>
+
+  <!-- HOP: вместо Хтон У только Хтон Агрессор. -->
+  <replace sel="/groups/group[@name='hol_miner_solid_l']/select[@macro='ship_par_l_miner_solid_02_a_macro']">
+    <select macro="ship_par_l_miner_solid_01_a_macro" weight="100" />
+  </replace>
+  <replace sel="/groups/group[@name='hol_miner_liquid_l']/select[@macro='ship_par_l_miner_liquid_02_a_macro']">
+    <select macro="ship_par_l_miner_liquid_01_a_macro" weight="100" />
+  </replace>
+  <replace sel="/groups/group[@name='hol_miner_solid_mixed']/select[@macro='ship_par_l_miner_solid_02_a_macro']">
+    <select macro="ship_par_l_miner_solid_01_a_macro" weight="25" />
+  </replace>
+  <replace sel="/groups/group[@name='hol_miner_liquid_mixed']/select[@macro='ship_par_l_miner_liquid_02_a_macro']">
+    <select macro="ship_par_l_miner_liquid_01_a_macro" weight="30" />
+  </replace>
+
+  <!-- Троица и Хатиква: Хтон У удалён, варианты им не передаются. -->
+  <remove sel="/groups/group[@name='tri_miner_solid_l']/select[@macro='ship_par_l_miner_solid_02_a_macro']" />
+  <remove sel="/groups/group[@name='tri_miner_liquid_l']/select[@macro='ship_par_l_miner_liquid_02_a_macro']" />
+  <remove sel="/groups/group[@name='tri_miner_solid_mixed']/select[@macro='ship_par_l_miner_solid_02_a_macro']" />
+  <remove sel="/groups/group[@name='tri_miner_liquid_mixed']/select[@macro='ship_par_l_miner_liquid_02_a_macro']" />
+  <remove sel="/groups/group[@name='mixed_miner_solid_l']/select[@macro='ship_par_l_miner_solid_02_a_macro']" />
+  <remove sel="/groups/group[@name='mixed_miner_liquid_l']/select[@macro='ship_par_l_miner_liquid_02_a_macro']" />
+  <remove sel="/groups/group[@name='mixed_miner_solid_mixed']/select[@macro='ship_par_l_miner_solid_02_a_macro']" />
+  <remove sel="/groups/group[@name='mixed_miner_liquid_mixed']/select[@macro='ship_par_l_miner_liquid_02_a_macro']" />
+
+</diff>

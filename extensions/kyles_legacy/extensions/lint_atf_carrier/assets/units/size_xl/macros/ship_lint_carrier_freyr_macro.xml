@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+    <!-- Заменяет иконку Фрейр -->
+    <replace sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/identification/@icon">ship_xl_carrier_01</replace>
+    <!-- Удаляются дополнительный объём ракет -->
+    <replace sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/storage/@missile">0</replace>
+    <!-- Увеличивает корпус -->
+    <replace sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/hull/@max">275000</replace>
+    <!-- Увеличивает радиус радара -->
+    <add sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties">
+        <radar range="60000" />
+    </add>
+    <!-- Система полёта: default и compatible — для кораблей из старых сохранений. -->
+    <replace sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/software/software[@ware='software_flightassistmk1']">
+        <software ware="software_flightassistmk1" default="1" compatible="1" />
+    </replace>
+    <!-- Сканеры на заброшенный корабль автоматически не ставятся. -->
+    <remove sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/software/software[@ware='software_scannerlongrangemk2']/@default" />
+    <remove sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/properties/software/software[@ware='software_scannerobjectmk1']/@default" />
+    <!-- Открывает точки крепления двигателя и трёх XL-щитов в макросе корабля. -->
+    <add sel="/macros/macro[@name='ship_lint_carrier_freyr_macro']/connections">
+        <connection ref="con_engine_01">
+            <macro ref="engine_trc_xl_allround_01_mk1_macro" connection="EngineConnection01" />
+        </connection>
+        <connection ref="con_shieldgen_xl_01">
+            <macro ref="shield_trc_xl_standard_01_mk2_macro" connection="con_shieldgen_01" />
+        </connection>
+        <connection ref="con_shieldgen_xl_02">
+            <macro ref="shield_trc_xl_standard_01_mk2_macro" connection="con_shieldgen_01" />
+        </connection>
+        <connection ref="con_shieldgen_xl_03">
+            <macro ref="shield_trc_xl_standard_01_mk2_macro" connection="con_shieldgen_01" />
+        </connection>
+    </add>
+</diff>

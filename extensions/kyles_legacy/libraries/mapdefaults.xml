@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Запрещает ИИ NPC претендовать на указанные нейтральные сектора. -->
+  <add sel="/defaults/dataset[@macro='cluster_725_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+  <add sel="/defaults/dataset[@macro='cluster_720_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+  <add sel="/defaults/dataset[@macro='cluster_721_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+  <add sel="/defaults/dataset[@macro='cluster_722_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+  <add sel="/defaults/dataset[@macro='cluster_723_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+  <add sel="/defaults/dataset[@macro='Cluster_730_macro']/properties">
+    <area factionlogic="false" />
+  </add>
+
+  <!-- Разрешает фракциям претендовать на нейтральные сектора Безмолвный свидетель XI и XII. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_44_macro']/properties/area/@factionlogic">true</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_45_macro']/properties/area/@factionlogic">true</replace>
+  <!-- Переименовывает Безмолвный свидетель XI в Берлогу. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_44_macro']/properties/identification/@name">{20005,1045}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_44_Sector001_macro']/properties/identification">
+    <identification name="{20005,1045}" basename="{20005,1045}" description="{990003,14}" />
+  </replace>
+  <!-- Переименовывает Безмолвный свидетель XII в Осуждение Хо. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_45_macro']/properties/identification/@name">{20005,1005}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_45_Sector001_macro']/properties/identification">
+    <identification name="{20005,1005}" basename="{20005,1005}" description="{990003,15}" />
+  </replace>
+  <!-- Переименование Второго контакта II в Юго-восточное облако. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_13_macro']/properties/identification/@name">{20005,1028}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_13_Sector001_macro']/properties/identification">
+    <identification name="{20005,1028}" basename="{20005,1028}" description="{990003,16}" />
+  </replace>
+  <!-- Переименовывает Безмолвный свидетель I в Фортуна Елены. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_08_macro']/properties/identification/@name">{20005,1030}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_08_Sector001_macro']/properties/identification">
+    <identification name="{20005,1030}" basename="{20005,1030}" description="{990003,13}" />
+  </replace>
+  <!-- Переименовывает Вера Хатиква в Луну Ринго. -->
+  <replace sel="/defaults/dataset[@macro='cluster_706_macro']/properties/identification/@name">{20005,1044}</replace>
+  <!-- Задаёт сектору имя и описание мода вместо ванильных идентификаторов. -->
+  <replace sel="/defaults/dataset[@macro='cluster_706_Sector001_macro']/properties/identification">
+    <identification name="{20005,1044}" basename="{20005,1044}" description="{990003,4}" />
+  </replace>
+  <!-- Собственные имена небесных тел: Пеппер, Луна Ринго, Джорджиа. -->
+  <replace sel="/defaults/dataset[@macro='cluster_706_macro']/properties/system/planets/planet[1]/@name">{990003,1}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_706_macro']/properties/system/planets/planet[1]/moons/moon[1]/@name">{990003,2}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_706_macro']/properties/system/planets/planet[2]/@name">{990003,3}</replace>
+  <!-- Мемориал Нопилео → Красный свет (имя кластера используется озвучкой). -->
+  <replace sel="/defaults/dataset[@macro='cluster_705_macro']/properties/identification/@name">{20005,1043}</replace>
+  <!-- Задаёт сектору Красный свет собственное имя и описание мода. -->
+  <replace sel="/defaults/dataset[@macro='cluster_705_Sector001_macro']/properties/identification">
+    <identification name="{20005,1043}" basename="{20005,1043}" description="{990003,7}" />
+  </replace>
+  <!-- Заменяет составные названия небесных тел собственными именами мода: Атакама и Ликанкабур. -->
+  <replace sel="/defaults/dataset[@macro='cluster_705_macro']/properties/system/planets/planet[1]/@name">{990003,5}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_705_macro']/properties/system/planets/planet[1]/moons/moon[1]/@name">{990003,6}</replace>
+  <!-- Выбор Хатиква → Стена; сектора Стена I и Стена II. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_29_macro']/properties/identification/@name">{20005,1046}</replace>
+  <!-- Штатные составные имена секторов: озвучка с римским номером. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_29_Sector001_macro']/properties/identification">
+    <identification name="{990003,8}" description="{990003,9}" />
+  </replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_29_Sector002_macro']/properties/identification">
+    <identification name="{990003,10}" description="{990003,11}" />
+  </replace>
+  <!-- Переименовывает Второй контакт VII в Юго-западное облако. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_40_macro']/properties/identification/@name">{20005,1029}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_40_Sector001_macro']/properties/identification">
+    <identification name="{20005,1029}" basename="{20005,1029}" description="{990003,17}" />
+  </replace>
+  <!-- Переименовывает Второй контакт XI в Северо-западное облако. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_41_macro']/properties/identification/@name">{20005,1027}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_41_Sector001_macro']/properties/identification">
+    <identification name="{20005,1027}" basename="{20005,1027}" description="{990003,18}" />
+  </replace>
+  <!-- Переименовывает Заманчивость риска в Веру Хатиква. -->
+  <replace sel="/defaults/dataset[@macro='cluster_721_macro']/properties/identification/@name">{20005,9026}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_721_Sector001_macro']/properties/identification">
+    <identification name="{20005,9026}" basename="{20005,9026}" description="{990003,19}" />
+  </replace>
+  <!-- Переименовывает Третье искупление в Договор Олманчкецлата. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_730_macro']/properties/identification/@name">{20005,9031}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_730_Sector001_macro']/properties/identification">
+    <identification name="{20005,9031}" basename="{20005,9031}" description="{990003,23}" />
+  </replace>
+  <!-- Переименовывает Круг обмана в Шанс Данны. -->
+  <replace sel="/defaults/dataset[@macro='cluster_724_macro']/properties/identification/@name">{20005,9022}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_724_Sector001_macro']/properties/identification">
+    <identification name="{20005,9022}" basename="{20005,9022}" description="{990003,25}" />
+  </replace>
+  <!-- Заменяет названия планеты Эгида и её луны Селена-2 строками локализации мода. -->
+  <replace sel="/defaults/dataset[@macro='cluster_724_macro']/properties/system/planets/planet[1]/@name">{990003,26}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_724_macro']/properties/system/planets/planet[1]/moons/moon[1]/@name">{990003,27}</replace>
+
+  <!-- Переименовывает Пресвятую Деву в Сплитский огонь, сохраняя штатную озвучку. -->
+  <replace sel="/defaults/dataset[@macro='cluster_722_macro']/properties/identification/@name">{20005,5029}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_722_Sector001_macro']/properties/identification">
+    <identification name="{20005,5029}" basename="{20005,5029}" description="{990003,24}" />
+  </replace>
+  <!-- Переименовывает Пояс руды в Мемориал Нопилео. -->
+  <replace sel="/defaults/dataset[@macro='cluster_720_macro']/properties/identification/@name">{20005,9030}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_720_Sector001_macro']/properties/identification">
+    <identification name="{20005,9030}" basename="{20005,9030}" description="{990003,22}" />
+  </replace>
+  <!-- Заменяет названия планеты Ниоба и её луны Слеза Нопилео. -->
+  <replace sel="/defaults/dataset[@macro='cluster_720_macro']/properties/system/planets/planet[1]/@name">{990003,20}</replace>
+  <replace sel="/defaults/dataset[@macro='cluster_720_macro']/properties/system/planets/planet[1]/moons/moon[1]/@name">{990003,21}</replace>
+</diff>

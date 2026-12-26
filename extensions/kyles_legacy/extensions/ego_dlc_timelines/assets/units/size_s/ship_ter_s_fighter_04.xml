@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ограничиваем штатные слоты оборудования тегом quantum -->
+<diff>
+  <replace sel="/components/component/connections/connection[@name='con_engine_01']/@tags">engine small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_shield_01']/@tags">shield small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_shield_02']/@tags">shield small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_weapon_01']/@tags">weapon combat platformcollision ship_ter_s_fighter_04 small quantum</replace>
+  <replace sel="/components/component/connections/connection[@name='con_weapon_02']/@tags">weapon combat platformcollision ship_ter_s_fighter_04 small quantum</replace>
+  <add sel="/components/component/connections">
+    <connection name="con_shield_03" tags="shield small quantum">
+      <offset>
+        <position x="-2.535963" y="1.45376" z="-5.564782" />
+      </offset>
+    </connection>
+    <connection name="con_shield_04" tags="shield small quantum">
+      <offset>
+        <position x="2.532989" y="1.45376" z="-5.564782" />
+      </offset>
+    </connection>
+  </add>
+  <!-- Замена кресла пилота на земное. -->
+  <replace sel="//parts/part[@name='part_chair_01']/@ref">interiors_gen_chair_01.part_chair_01</replace>
+  <replace sel="//parts/part[@name='part_chair_02']/@ref">interiors_gen_chair_01.part_chair_02</replace>
+  <replace sel="//parts/part[@name='part_chair_03']/@ref">interiors_gen_chair_01.part_chair_03</replace>
+  <replace sel="//parts/part[@name='part_chair_04']/@ref">interiors_gen_chair_01.part_chair_04</replace>
+  <replace sel="//parts/part[@name='part_chair_05']/@ref">interiors_gen_chair_01.part_chair_05</replace>
+  <replace sel="//parts/part[@name='part_chair_06']/@ref">interiors_gen_chair_01.part_chair_06</replace>
+  <replace sel="//parts/part[@name='part_chair_07']/@ref">interiors_gen_chair_01.part_chair_07</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qx)[1]">0</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qy)[1]">1</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qz)[1]">0</replace>
+  <replace sel="(//connection[starts-with(@name, 'ConnectionForpart_chair_01')]/offset/quaternion/@qw)[1]">0</replace>
+</diff>

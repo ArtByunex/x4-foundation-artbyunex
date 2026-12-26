@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_hyperion">
+  <cues>
+    <cue name="Apply_Coalition_Reputation">
+      <conditions>
+        <event_cue_signalled />
+      </conditions>
+      <actions>
+        <set_value name="$ChosenFaction" exact="event.param"/>
+        <do_if value="$ChosenFaction == faction.paranid">
+          <set_faction_relation faction="faction.player" otherfaction="faction.paranid" value="0.01" reason="relationchangereason.missioncompleted"/>
+          <set_faction_relation faction="faction.paranid" otherfaction="faction.player" value="0.01" reason="relationchangereason.missioncompleted"/>
+          <set_faction_relation faction="faction.player" otherfaction="faction.buccaneers" value="0.01" reason="relationchangereason.missioncompleted"/>
+          <set_faction_relation faction="faction.buccaneers" otherfaction="faction.player" value="0.01" reason="relationchangereason.missioncompleted"/>
+        </do_if>
+        <do_elseif value="$ChosenFaction == faction.holyorder">
+          <set_faction_relation faction="faction.player" otherfaction="faction.holyorder" value="0.01" reason="relationchangereason.missioncompleted"/>
+          <set_faction_relation faction="faction.holyorder" otherfaction="faction.player" value="0.01" reason="relationchangereason.missioncompleted"/>
+        </do_elseif>
+        <do_else>
+        </do_else>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Макрос Неупр. ракеты Шквал -->
+<macros>
+  <macro name="missile_trc_l_dumbfire_01_mk1_macro" class="missile">
+    <component ref="missile_trc_dumbfire_heavy_mk1" />
+    <properties>
+      <identification name="{990001,44}" basename="{990001,45}" description="{990001,46}" />
+      <ammunition value="4" reload="5" />
+      <missile amount="3" angle="1" barrelamount="1" timediff="0.5" lifetime="12" range="7000" guided="0" icon="hud_ms_cluster_heavy_mk1" tags="largedumbfire_trc" />
+      <explosiondamage value="2500" shielddisruption="10" />
+      <reload time="1" />
+      <hull max="50" />
+      <effects>
+        <launch ref="missile_dumbfire_muzzle" />
+        <explosion ref="missile_explosion_medium_01" />
+      </effects>
+      <weapon system="missile_dumbfire" />
+      <countermeasure resilience="1" />
+      <physics mass="2.5">
+        <inertia pitch="0.5" yaw="0.5" roll="0.5" />
+        <drag forward="0.085" reverse="0.5" horizontal="0.5" vertical="0.5" pitch="0.5" yaw="0.5" roll="0.5" />
+      </physics>
+    </properties>
+    <connections>
+      <connection ref="con_engine01">
+        <macro ref="engine_missile_dumbfire_mk1_macro" connection="ship" />
+      </connection>
+    </connections>
+  </macro>
+</macros>

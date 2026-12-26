@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Комплектация заброшенного Фрей: двигатель, три XL-щита, маневровый XL, система полёта. -->
+  <add sel="/loadouts">
+    <loadout id="kl_freyr_abandoned" macro="ship_lint_carrier_freyr_macro">
+      <macros>
+        <engine macro="engine_trc_xl_allround_01_mk1_macro" path="../con_engine_01" />
+        <shield macro="shield_trc_xl_standard_01_mk2_macro" path="../con_shieldgen_xl_01" />
+        <shield macro="shield_trc_xl_standard_01_mk2_macro" path="../con_shieldgen_xl_02" />
+        <shield macro="shield_trc_xl_standard_01_mk2_macro" path="../con_shieldgen_xl_03" />
+      </macros>
+      <virtualmacros>
+        <thruster macro="thruster_gen_xl_allround_01_mk1_macro" />
+      </virtualmacros>
+      <!-- Система полёта: удерживает газ и заряжает круиз, как у брошенной Саппоро. -->
+      <software>
+        <software ware="software_flightassistmk1" />
+      </software>
+    </loadout>
+  </add>
+</diff>

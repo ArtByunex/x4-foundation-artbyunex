@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_hq_plot">
+  <cues>
+    <cue name="Start" namespace="this" mapeditor="false">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.Start"/>
+        <check_value value="player.galaxy.macro == macro.xu_ep2_universe_macro"/>
+      </conditions>
+      <actions>
+        <find_sector name="$HQSector" macro="macro.cluster_740_sector001_macro" required="true"/>
+        <set_value name="$HQPosition" exact="position.[-50000m, 0m, 30000m]"/>
+        <set_value name="$HQ" exact="null"/>
+        <set_value name="md.$KyleLegacyHQ" exact="null"/>
+        <set_value name="$Triggered" exact="false"/>
+      </actions>
+      <cues>
+        <!-- Штатные маршруты штаб-квартиры в Краю Еретиков отключены. -->
+        <cue name="Disable_Vanilla_HQ_Entry_Routes">
+          <delay exact="1s"/>
+          <actions>
+            <cancel_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_Boron_HQ_Encounter"/>
+            <cancel_cue cue="md.X4Ep1_Mentor_Subscriptions.Phase_SignalLeak"/>
+          </actions>
+        </cue>
+
+        <!-- Создаём штаб-квартиру сразу после входа игрока в Алаю Звезду. -->
+        <cue name="PlayerEnteredSector_Check" checkinterval="1s">
+          <conditions>
+            <check_all>
+              <check_value value="not $Triggered"/>
+              <check_value value="not player.headquarters"/>
+              <check_value value="player.sector == $HQSector"/>
+            </check_all>
+          </conditions>
+          <actions>
+            <set_value name="$Triggered" exact="true"/>
+            <signal_cue cue="Begin_Discovery" check="false"/>
+          </actions>
+        </cue>
+
+        <!-- Штаб-квартира существует до обнаружения и остаётся неизвестной станцией. -->
+        <cue name="Begin_Discovery">
+          <conditions>
+            <event_cue_signalled/>
+          </conditions>
+          <actions>
+            <create_station name="$HQ" macro="macro.station_pla_headquarters_base_01_macro" sector="$HQSector" constructionplan="'kyles_legacy_playerheadquarters_with_terran_dock'" owner="faction.civilian" state="componentstate.operational">
+              <position value="$HQPosition"/>
+            </create_station>
+            <!-- Инициализируем стандартный офис игрока по штатной схеме setup_gamestarts.xml. -->
+            <set_value name="$KL_OfficeCorridor" exact="macro.room_arg_corridor_05_macro"/>
+            <get_room_definition macro="$KL_OfficeRoom" tags="tag.playeroffice"/>
+            <do_if value="$KL_OfficeRoom">
+              <create_dynamic_interior object="$HQ" roomname="$KL_CreatedRoom" corridor="$KL_OfficeCorridor" room="$KL_OfficeRoom" name="$KL_OfficeRoom.name" roomtype="roomtype.playeroffice" persistent="true"/>
+            </do_if>
+            <debug_text text="'KL: HQ создана как неизвестная станция. Радарный cue активирован.'"/>
+
+          </actions>
+        </cue>
+
+        <!-- Проверяем гравидар только после создания штаб-квартиры. -->
+        <cue name="HQ_RadarDetection" instantiate="true" checkinterval="200ms">
+          <conditions>
+            <check_value value="$HQ"/>
+            <check_value value="player.ship"/>
+          </conditions>
+          <actions>
+            <do_if value="$HQ.owner == faction.civilian and $HQ.distanceto.{player.ship} lt player.ship.maxradarrange">
+              <debug_text text="'KL: HQ в радиусе радара. Расстояние=' + $HQ.distanceto.{player.ship} + ' Радиус=' + player.ship.maxradarrange"/>
+              <set_owner object="$HQ" faction="faction.player" overridenpc="true"/>
+              <!-- Штаб-квартиру помечаем глобально: штатный Upkeep_Management будет точечно исключён для неё. -->
+              <set_value name="md.$KyleLegacyHQ" exact="$HQ"/>
+              <add_blueprints wares="[ware.module_arg_dock_m_01_lowtech, ware.module_ter_dock_m_01_hightech, ware.module_arg_conn_cross_03, ware.module_gen_conn_observationdeck_01, ware.module_arg_conn_cross_02, ware.countermeasure_flares_01, ware.module_arg_conn_cross_01, ware.missile_flagship_light_mk1, ware.weapon_gen_mine_01, ware.module_ter_stor_liquid_l_01, ware.ship_gen_s_miningdrone_liquid_01_a, ware.module_arg_conn_arc_01, ware.module_ter_conn_cross_01, ware.module_conn_arg_antigonescaffolding_01, ware.module_ter_stor_liquid_s_01, ware.ship_gen_s_lasertower_01_a, ware.missile_gen_s_swarm_01_mk1, ware.missile_gen_s_torpedo_01_mk1, ware.missile_gen_s_guided_01_mk1, ware.module_ter_conn_base_01, ware.module_ter_conn_base_03, ware.module_ter_conn_base_02, ware.module_arg_radar_dish_01, ware.module_ter_stor_container_m_01, ware.missile_gen_l_dumbfire_01_mk1, ware.ship_gen_xs_cargodrone_empty_01_a, ware.missile_gen_l_guided_01_mk1, ware.module_ter_stor_solid_s_01, ware.missile_gen_s_emp_01_mk1, ware.missile_gen_s_disruptor_01_mk1, ware.missile_gen_m_guided_01_mk1, ware.module_ter_conn_vertical_02, ware.module_ter_stor_liquid_m_01, ware.module_ter_conn_vertical_01, ware.module_conn_arg_antigonestraight_01, ware.satellite_mk1, ware.missile_gen_m_smart_01_mk1, ware.missile_gen_s_interceptor_01_mk1, ware.module_ter_stor_container_l_01, ware.missile_gen_s_dumbfire_01_mk1, ware.missile_gen_s_dumbfire_01_mk2, ware.missile_gen_m_dumbfire_01_mk2, ware.missile_gen_m_dumbfire_01_mk1, ware.ship_gen_s_fightingdrone_01_a, ware.waypointmarker_01, ware.missile_gen_s_smart_01_mk1, ware.module_conn_arg_antigonearc_01, ware.module_ter_stor_container_s_01, ware.module_ter_stor_solid_m_01, ware.resourceprobe_01, ware.ship_gen_xs_lasertower_01_a, ware.ship_gen_xs_buildingdrone_01_a, ware.module_ter_stor_solid_l_01, ware.module_gen_prod_scrap_recyclerkhaak, ware.ship_gen_xs_repairdrone_01_a, ware.ship_gen_s_miningdrone_solid_01_a, ware.missile_flagship_heavy_mk1, ware.weapon_clustermine_01, ware.module_ter_prod_energycells_01, ware.module_gen_proc_scrapworkskhaak_01, ware.satellite_mk2, ware.weapon_gen_mine_02, ware.module_arg_conn_cross_05, ware.missile_gen_s_heatseeker_01_mk1, ware.module_gen_conn_observationdeck_02, ware.module_arg_conn_cross_04, ware.weapon_gen_mine_03, ware.module_gen_conn_observationdeck_03, ware.paintmod_0006, ware.paintmod_0048, ware.paintmod_0049, ware.paintmod_0050, ware.paintmod_0097, ware.paintmod_0098, ware.paintmod_0099, ware.paintmod_0100, ware.module_gen_conn_venturerbase_01, ware.module_gen_conn_venturerbase_02, ware.module_gen_conn_venturerbase_03, ware.module_gen_conn_venturercross_01, ware.module_gen_conn_venturervertical_01, ware.module_gen_conn_venturervertical_02, ware.module_gen_dock_m_venturer_01, ware.module_gen_ventureplatform_cross_01]" />
+              <debug_text text="'KL: Чертежи стартового набора выданы после передачи HQ игроку.'"/>
+              
+              <debug_text text="'KL: set_owner выполнен. Владелец HQ=' + $HQ.owner.id"/>
+              <signal_cue cue="HQ_BosoHandover" check="false"/>
+              <set_known object="$HQ" known="true"/>
+              <set_known object="$HQ.zone" known="true"/>
+              <set_known object="$HQ.sector" known="true"/>
+              <set_known object="$HQ.cluster" known="true"/>
+              <set_object_name object="$HQ" page="990002" line="1"/>
+              <debug_text text="'KL: HQ обнаружена гравидаром и передана игроку'"/>
+              <cancel_cue cue="HQ_RadarDetection"/>
+            </do_if>
+          </actions>
+        </cue>
+
+        <cue name="HQ_BosoHandover">
+          <conditions>
+            <event_cue_signalled/>
+          </conditions>
+          <delay exact="2s"/>
+          <actions>
+            <debug_text text="'KL: После передачи HQ проверяем NPC торговой зоны перед передачи Босо.'"/>
+            <find_object_component name="$HQNPCs" class="class.npc" object="$HQ" multiple="true"/>
+            <debug_text text="'KL: NPC на HQ перед передачи=' + $HQNPCs.count"/>
+            <do_all exact="$HQNPCs.count" counter="$i">
+              <debug_text text="'KL: HQ NPC #' + $i + ' type=' + $HQNPCs.{$i}.type + ' role=' + $HQNPCs.{$i}.role + ' controlpost=' + $HQNPCs.{$i}.controlpost"/>
+            </do_all>
+            <debug_text text="'KL: Перед передачи включаем штатный customhandler Босо.'"/>
+            <set_entity_traits entity="md.X4Ep1_Mentor_Subscriptions.Start.$Boron_Mentor" missionactor="true" customhandler="true"/>
+            <debug_text text="'KL: Запускаем ванильный передачи Босо.'"/>
+            <signal_cue_instantly cue="md.X4Ep1_Mentor_Subscriptions.Other_Story_HQ_Handover" param="table[$hq = $HQ, $initialise = false, $addboso = true]"/>
+            <!-- После обнаружения Босо приглашает игрока на HQ. -->
+            <signal_cue_instantly cue="KL_HQ_BosoContact" param="$HQ"/>
+          </actions>
+          <cues>
+            <cue name="HQ_SetTerraCorpIdentity">
+              <conditions>
+                <event_cue_signalled/>
+              </conditions>
+              <delay exact="5s"/>
+              <actions>
+                <!-- Имя фракции — после передачи Босо, чтобы не мешать NPCGenerator. -->
+                <set_faction_identity faction="faction.player" name="'ТерраКорп'" image="'playerlogo_01'"/>
+                <debug_text text="'KL: Имя фракции ТерраКорп установлено после передачи Босо.'"/>
+              </actions>
+            </cue>
+          </cues>
+        </cue>
+
+        <!-- Контакт Босо после обнаружения HQ: связь и приглашение прибыть на станцию. -->
+        <cue name="KL_HQ_BosoContact" instantiate="true">
+          <conditions>
+            <event_cue_signalled/>
+          </conditions>
+          <actions>
+            <set_value name="$HQ" exact="event.param"/>
+            <set_value name="$MissionActors" exact="table[]"/>
+            <set_value name="$MissionActors.$BosoTa" exact="table[
+                                      $entity = md.$PersistentCharacters.$BosoTa,
+                                      $monitor = table[
+                                        $cutscenekey = 'ShowCharacterBoron',
+                                        $caption = true
+                                      ]
+                                    ]"/>
+            <signal_cue_instantly cue="md.NPC_UseCases.UseCase" param="table[
+                                                                $caller = this, $preset = '$plotlike', $actors = $MissionActors, $debugchance = 0,
+                                                                $script = [
+                                                                          table [$actor = '$BosoTa', $speak = 30253013, $recipient = 'player'],
+                                                                          table [$actor = '$BosoTa', $speak = 30253016, $recipient = 'player'],
+                                                                          1s,
+                                                                          table [$actor = '$BosoTa', $speak = 30253017, $recipient = 'player'],
+                                                                          table [$actor = '$BosoTa', $speak = 30253021, $recipient = 'player'],
+                                                                          1s,
+                                                                          table [$actor = '$BosoTa', $speak = 30201143, $recipient = 'player'],
+                                                                          table [$actor = '$BosoTa', $speak = 2010, $recipient = 'player']
+                                                                          ],
+                                                                $callbackcue = KL_HQ_BosoContact_Invite,
+                                                                $abortcallbackcue = KL_HQ_BosoContact_Invite,
+                                                              ]" />
+          </actions>
+          <cues>
+            <cue name="KL_HQ_BosoContact_Invite">
+              <conditions>
+                <event_cue_signalled/>
+              </conditions>
+              <actions>
+                <write_incoming_message title="{30201,20}" text="{30201,21}" source="{30201,2}" highpriority="true" read="false" object="$HQ" interaction="guidance"/>
+              </actions>
+            </cue>
+          </cues>
+        </cue>
+
+        <!-- После UnlockResearch возвращаем имя штаб-квартиры мода. -->
+        <cue name="HQ_CustomName_AfterResearch">
+          <conditions>
+            <event_cue_completed cue="md.X4Ep1_Mentor_Subscriptions.UnlockResearch"/>
+          </conditions>
+          <actions>
+            <!-- Защита от null: на старых сохранениях $HQ может быть не задан. -->
+            <do_if value="$HQ">
+              <set_object_name object="$HQ" page="990002" line="1"/>
+              <debug_text text="'KL: После UnlockResearch восстановлено имя HQ: Штаб-квартира ТерраКорп'"/>
+            </do_if>
+          </actions>
+        </cue>
+      </cues>
+    </cue>
+  </cues>
+</mdscript>

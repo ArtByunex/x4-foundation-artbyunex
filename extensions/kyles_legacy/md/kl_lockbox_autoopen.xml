@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_lockbox_autoopen">
+  <cues>
+    <!-- Периодически ищем рядом с кораблём игрока запертые контейнеры и открываем их без взрыва. -->
+    <cue name="kl_lockbox_autoopen" instantiate="true" checkinterval="10s" namespace="this">
+      <conditions>
+        <!-- Функция не работает во время ручного сканирования и при полёте в хайвее. -->
+        <check_value value="player.ship.exists"/>
+        <check_value value="not player.zone.isclass.highway"/>
+        <check_value value="player.activity != activity.scan"/>
+      </conditions>
+      <actions>
+        <!-- Определяем дальность автоматического открытия по классу корабля игрока. -->
+        <do_if value="player.ship.isclass.[class.ship_xs]">
+          <set_value name="$range" exact="2000"/>
+        </do_if>
+        <do_elseif value="player.ship.isclass.[class.ship_s]">
+          <set_value name="$range" exact="4000"/>
+        </do_elseif>
+        <do_elseif value="player.ship.isclass.[class.ship_m]">
+          <set_value name="$range" exact="6000"/>
+        </do_elseif>
+        <do_elseif value="player.ship.isclass.[class.ship_l]">
+          <set_value name="$range" exact="8000"/>
+        </do_elseif>
+        <do_else>
+          <set_value name="$range" exact="10000"/>
+        </do_else>
+
+        <!-- Находим в секторе только lockbox в заданной для корабля дальности. -->
+        <create_list name="$lockboxes"/>
+        <find_object name="$lockboxes" space="player.sector" class="class.lockbox" multiple="true">
+          <match_distance object="player.ship" max="$range"/>
+        </find_object>
+
+        <!-- Открываем только контейнеры, у которых ещё остались действующие замки. -->
+        <do_all exact="$lockboxes.count" counter="$i">
+          <set_value name="$lockbox" exact="$lockboxes.{$i}"/>
+          <do_if value="$lockbox.locks.operational.count gt 0">
+            <!-- Штатно выбрасываем содержимое и удаляем сам lockbox без взрыва. -->
+            <spawn_drop object="$lockbox"/>
+            <destroy_object object="$lockbox" explosion="false"/>
+            <!-- Диагностируем факт автоматического открытия контейнера в x4debug.txt. -->
+            <debug_text text="'KL lockbox autoopen: opened lockbox'"/>
+          </do_if>
+        </do_all>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

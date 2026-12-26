@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Макрос снаряда турели Вектор -->
+<macros>
+  <macro name="vector_bullet_beam_macro" class="bullet">
+    <component ref="vector_bullet_beam" />
+    <properties>
+      <bullet speed="2.997925e+08" lifetime="2" range="6500" amount="1" barrelamount="2" icon="weapon_beam_mk1" angle="0.05" maxhits="1" ricochet="0" scale="1" attach="1" />
+      <reload time="15" />
+      <damage value="2" shield="198" shielddisruption="10" repair="0" />
+      <effects>
+        <launch ref="muzzle_vector" />
+        <impact ref="impact_vector" />
+      </effects>
+      <sounds>
+        <firing ref="weapon_xen_m_beam_01_mk1_loop" />
+      </sounds>
+      <weapon system="turret_longrange" />
+      <damagecurves>
+        <distance>
+          <point position="0" value="0.3" />
+          <point position="0.1" value="0.3" />
+          <point position="0.55" value="1" />
+          <point position="1" value="1" />
+        </distance>
+      </damagecurves>
+    </properties>
+  </macro>
+</macros>

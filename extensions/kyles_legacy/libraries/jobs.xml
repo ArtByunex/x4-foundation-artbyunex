@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+    <!-- Убирает штатный job Agamemnon Паранидов: линкор больше не создаётся у Святого Царства Паранидов. -->
+    <remove sel="/jobs/job[@id='paranid_argonmattagamemnon_xl_sector_exp']" />
+
+    <!-- Убирает исходный HOP job и заменяет его собственным составом Agamemnon с фиксированным эскортом. -->
+    <remove sel="/jobs/job[@id='holyorder_argonmattagamemnon_xl_sector_exp']" />
+    <add sel="/jobs">
+        <job id="kl_agamemnon_hop_xl_sector_exp" name="{999830,4}" comment="Agamemnon HOP patrol with reinforced escort">
+            <modifiers commandeerable="true" />
+            <orders>
+                <order order="Patrol" default="true">
+                    <param name="range" value="class.sector" />
+                </order>
+            </orders>
+            <category faction="holyorder" tags="[factionlogic, military, battleship]" size="ship_xl" />
+            <quota galaxy="3" sector="1" />
+            <location class="galaxy" macro="xu_ep2_universe_macro" faction="holyorder" relation="self" comparison="exact" matchextension="false" />
+            <environment buildatshipyard="true" />
+            <ship>
+                <select faction="holyorder" tags="[battleship]" size="ship_xl" />
+                <loadout>
+                    <level exact="1" />
+                </loadout>
+                <owner exact="holyorder" overridenpc="true" />
+            </ship>
+            <subordinates>
+                <subordinate job="kl_agamemnon_destroyer_l_escort" assignment="defence" />
+            </subordinates>
+        </job>
+
+        <!-- Каждый Agamemnon получает 2 L-эсминца Святого Ордена из пула эскорта. -->
+        <job id="kl_agamemnon_destroyer_l_escort" name="{999830,4}" startactive="false">
+            <orders>
+                <order order="Escort" default="true">
+                    <param name="formation" value="formationshape.pointguard" />
+                    <param name="overrideformationskill" value="true" />
+                </order>
+            </orders>
+            <category faction="holyorder" tags="[military, destroyer]" size="ship_l" />
+            <quota wing="2" />
+            <location class="galaxy" macro="xu_ep2_universe_macro" matchextension="false" />
+            <environment buildatshipyard="true" />
+            <modifiers subordinate="true" />
+            <ship>
+                <select faction="holyorder" tags="[military, destroyer]" size="ship_l" />
+                <loadout>
+                    <level exact="0.7" faction="holyorder" />
+                </loadout>
+                <owner exact="holyorder" overridenpc="true" />
+            </ship>
+            <subordinates>
+                <subordinate job="kl_agamemnon_frigate_m_escort" assignment="defence" />
+            </subordinates>
+        </job>
+
+        <!-- Каждый L-эсминец получает 2 фиксированных M-корвета Nemesis Sentinel Святого Ордена. -->
+        <job id="kl_agamemnon_frigate_m_escort" name="{999830,4}" startactive="false">
+            <orders>
+                <order order="Escort" default="true">
+                    <param name="formation" value="formationshape.dartvertical" />
+                    <param name="formationparam" value="2500m" />
+                    <param name="overrideformationskill" value="true" />
+                </order>
+            </orders>
+            <category faction="holyorder" tags="[military, corvette]" size="ship_m" />
+            <quota wing="2" />
+            <location class="galaxy" macro="xu_ep2_universe_macro" matchextension="false" />
+            <environment buildatshipyard="true" />
+            <modifiers subordinate="true" />
+            <ship>
+                <select faction="holyorder" tags="[military, corvette]" size="ship_m" />
+                <loadout>
+                    <level exact="0.9" faction="holyorder" />
+                </loadout>
+                <owner exact="holyorder" overridenpc="true" />
+            </ship>
+            <subordinates>
+                <subordinate job="kl_agamemnon_fighter_s_escort" assignment="defence" />
+            </subordinates>
+        </job>
+
+        <!-- Каждый M-корвет получает 2 фиксированных тяжёлых S-истребителя Ares Святого Ордена. -->
+        <job id="kl_agamemnon_fighter_s_escort" name="{999830,4}" startactive="false">
+            <orders>
+                <order order="Escort" default="true">
+                    <param name="formation" value="formationshape.pointguard" />
+                    <param name="overrideformationskill" value="true" />
+                </order>
+            </orders>
+            <category faction="holyorder" tags="[military, fighter, heavy]" size="ship_s" />
+            <quota wing="2" />
+            <location class="galaxy" macro="xu_ep2_universe_macro" matchextension="false" />
+            <environment buildatshipyard="true" />
+            <modifiers subordinate="true" />
+            <ship>
+                <select faction="holyorder" tags="[military, fighter, heavy]" size="ship_s" />
+                <loadout>
+                    <level exact="0.7" faction="holyorder" />
+                </loadout>
+                <owner exact="holyorder" overridenpc="true" />
+            </ship>
+        </job>
+    </add>
+
+    <!-- Корабли в jobs выбираются по faction/tags/size без macro, замены select здесь не требуются. -->
+
+</diff>

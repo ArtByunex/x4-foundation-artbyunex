@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Визуальная группа Джулиана. -->
+  <add sel="/characters">
+    <character name="kyles_legacy.julian">
+      <select macro="character_kyles_legacy_julian_brennan_macro"/>
+    </character>
+  </add>
+  <add sel="/characters">
+    <character name="kyles_legacy.ella">
+      <select macro="character_kyles_legacy_ella_brennan_macro"/>
+    </character>
+  </add>
+  <add sel="/characters">
+    <character name="kyles_legacy.vira">
+      <select macro="character_kyles_legacy_vira_brennan_macro"/>
+    </character>
+  </add>
+
+  <!-- Без шлемов: менеджеры и станционные торговцы Телади и Паранидов. -->
+  <replace sel="/characters/character[@name='teladi.trader']">
+    <character name="teladi.trader">
+      <select character="kyles_legacy.teladi_nohelmet.male" />
+      <select character="kyles_legacy.teladi_nohelmet.female" />
+    </character>
+  </replace>
+  <replace sel="/characters/character[@name='teladi.manager']">
+    <character name="teladi.manager">
+      <select character="kyles_legacy.teladi_nohelmet.male" />
+      <select character="kyles_legacy.teladi_nohelmet.female" />
+    </character>
+  </replace>
+  <replace sel="/characters/character[@name='paranid.trader']">
+    <character name="paranid.trader">
+      <select character="kyles_legacy.paranid_nohelmet" />
+    </character>
+  </replace>
+  <replace sel="/characters/character[@name='paranid.manager']">
+    <character name="paranid.manager">
+      <select character="kyles_legacy.paranid_nohelmet" />
+    </character>
+  </replace>
+  <replace sel="/characters/character[@name='paranid.factionrepresentative']">
+    <character name="paranid.factionrepresentative">
+      <select character="kyles_legacy.paranid_nohelmet" />
+    </character>
+  </replace>
+  <add sel="/characters">
+    <character name="kyles_legacy.teladi_nohelmet.male">
+      <select macro="character_teladi_male_generic_01_macro" />
+      <select macro="character_teladi_male_generic_02_macro" />
+    </character>
+    <character name="kyles_legacy.teladi_nohelmet.female">
+      <select macro="character_teladi_female_generic_01_macro" />
+      <select macro="character_teladi_female_generic_02_macro" />
+    </character>
+    <character name="kyles_legacy.paranid_nohelmet">
+      <select macro="character_paranid_generic_01_macro" weight="50" />
+      <select macro="character_paranid_generic_02_macro" weight="50" />
+    </character>
+  </add>
+
+</diff>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_par_buc_relation">
+  <cues>
+    <cue name="Set_PAR_Buccaneers_Neutral_Startup">
+      <conditions><event_universe_generated /></conditions>
+      <delay exact="10s" />
+      <actions>
+        <!-- После полной инициализации мира устанавливаем PAR и BUC в нейтраль. -->
+        <set_faction_relation_locked faction="faction.paranid" locked="false"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="false"/>
+        <set_faction_relation faction="faction.paranid" otherfaction="faction.buccaneers" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation faction="faction.buccaneers" otherfaction="faction.paranid" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="true"/>
+      </actions>
+    </cue>
+    <cue name="Keep_PAR_Buccaneers_Neutral_PAR">
+      <conditions><event_faction_relation_changed faction="faction.paranid" otherfaction="faction.buccaneers" /></conditions>
+      <actions>
+        <!-- Любое последующее изменение PAR к BUC возвращаем к нейтральному значению. -->
+        <set_faction_relation_locked faction="faction.paranid" locked="false"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="false"/>
+        <set_faction_relation faction="faction.paranid" otherfaction="faction.buccaneers" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation faction="faction.buccaneers" otherfaction="faction.paranid" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="true"/>
+      </actions>
+    </cue>
+    <cue name="Keep_PAR_Buccaneers_Neutral_BUC">
+      <conditions><event_faction_relation_changed faction="faction.buccaneers" otherfaction="faction.paranid" /></conditions>
+      <actions>
+        <!-- Любое последующее изменение BUC к PAR возвращаем к нейтральному значению. -->
+        <set_faction_relation_locked faction="faction.paranid" locked="false"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="false"/>
+        <set_faction_relation faction="faction.paranid" otherfaction="faction.buccaneers" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation faction="faction.buccaneers" otherfaction="faction.paranid" value="0.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation_locked faction="faction.buccaneers" locked="true"/>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

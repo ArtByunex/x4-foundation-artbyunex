@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Замена локализации жилых модулей из LC4 -->
+  <replace sel="/wares/ware[@id='module_ter_hab_s_lc4_01']/@name">{990002,2}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_s_lc4_01']/@description">{990002,3}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_m_lc4_01']/@name">{990002,4}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_m_lc4_01']/@description">{990002,5}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_l_lc4_01']/@name">{990002,6}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_l_lc4_01']/@description">{990002,7}</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_s_lc4_01']/component/@ref">hab_yak_lc4_s_01_macro</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_m_lc4_01']/component/@ref">hab_yak_lc4_m_01_macro</replace>
+  <replace sel="/wares/ware[@id='module_ter_hab_l_lc4_01']/component/@ref">hab_yak_lc4_l_01_macro</replace>
+
+  <!-- Цены T3-компонентов модификаций: вдвое выше цен примера RareModpartsSold. -->
+  <replace sel="/wares/ware[@id='modpart_tuningsoftware']/price"><price min="30000" average="40000" max="50000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_nividiumoxide']/price"><price min="30000" average="40000" max="50000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_enginefuelinjector_t3']/price"><price min="31000" average="40000" max="51000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_extendedfuelcontainer']/price"><price min="30000" average="40000" max="50000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_highenergycatalyst']/price"><price min="20000" average="40000" max="50000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_nividiumcrystallite']/price"><price min="20000" average="40000" max="50000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_shieldgeneratorcoil_t3']/price"><price min="30000" average="40000" max="49000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_shipnanoweave_t3']/price"><price min="30000" average="40000" max="49000" /></replace>
+  <replace sel="/wares/ware[@id='modpart_weaponchamber_t3']/price"><price min="46000" average="48000" max="71000" /></replace>
+
+  <!-- Чертёж Фрей удалён из экономики (отключено до конца тестов).
+  <remove sel="/wares/ware[@id='ship_lint_carrier_freyr_ware']" />-->
+
+  <!-- Убираем владельца Terran у авианосца Фрей. -->
+  <remove sel="/wares/ware[@id='ship_lint_carrier_freyr_ware']/owner[@faction='terran']" />
+
+  <!-- Оставляет Agamemnon только у Святого Ордена -->
+  <remove sel="/wares/ware[@id='argonmattagamemnon_ware']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='argonmattagamemnon_ware']/owner[@faction='trinity']" />
+
+  <!-- Чертёж эсминца Дао (Xenon H) -->
+  <add sel="/wares">
+    <ware id="kl_ship_xen_h_ware" name="{20101,61701}" description="{20101,61702}" group="ships" transport="ship" volume="1" tags="ship large">
+      <price min="11541582" average="12823980" max="14106378" />
+      <production time="234" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="460" />
+          <ware ware="energycells" amount="13224" />
+          <ware ware="metallicmicrolattice" amount="4232" />
+        </primary>
+      </production>
+      <component ref="kl_ship_xen_h_macro" />
+    </ware>
+
+    <!-- Импульсная пушка Спарк -->
+    <ware id="weapon_s_spark" name="{990001,1}" description="{990001,4}" transport="equipment" volume="1" tags="equipment weapon">
+      <price min="417343" average="46371" max="510085" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="21" />
+          <ware ware="energycells" amount="724" />
+          <ware ware="metallicmicrolattice" amount="231" />
+          <ware ware="siliconcarbide" amount="25" />
+        </primary>
+      </production>
+      <component ref="weapon_s_spark_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Импульсная турель Хирон -->
+    <ware id="turret_l_chiron" name="{990001,10}" description="{990001,13}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+      <price min="224893" average="282789" max="312278"/>
+      <production time="50" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="4" />
+          <ware ware="energycells" amount="150" />
+          <ware ware="metallicmicrolattice" amount="48" />
+          <ware ware="siliconcarbide" amount="5" />
+        </primary>
+      </production>
+      <component ref="turret_l_chiron_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Импульсная турель Халк -->
+    <ware id="turret_l_hulk" name="{990001,30}" description="{990001,33}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+      <price min="86553" average="96170" max="105787" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="4" />
+          <ware ware="energycells" amount="150" />
+          <ware ware="metallicmicrolattice" amount="48" />
+          <ware ware="siliconcarbide" amount="5" />
+        </primary>
+      </production>
+      <component ref="turret_l_hulk_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Турель Кесслер (Упр. Ракет) -->
+    <ware id="turret_l_guided_kessler" name="{990001,20}" description="{990001,23}" group="turrets" transport="equipment" volume="1" tags="equipment missilelauncher turret">
+      <price min="125874" average="139860" max="153846" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="6" />
+          <ware ware="energycells" amount="232" />
+          <ware ware="metallicmicrolattice" amount="77" />
+          <ware ware="siliconcarbide" amount="9" />
+        </primary>
+      </production>
+      <component ref="turret_l_guided_kessler_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Турель Кальдера (Неупр. Ракет) -->
+    <ware id="turret_l_dumbfire_caldera" name="{990001,40}" description="{990001,43}" group="turrets" transport="equipment" volume="1" tags="equipment missilelauncher turret">
+      <price min="89910" average="99900" max="109890" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="4" />
+          <ware ware="energycells" amount="148" />
+          <ware ware="metallicmicrolattice" amount="63" />
+          <ware ware="siliconcarbide" amount="8" />
+        </primary>
+      </production>
+      <component ref="turret_l_dumbfire_caldera_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Тяжёлая Упр. ракета Тень -->
+    <ware id="missile_trc_l_guided_01_mk1" name="{990001,24}" description="{990001,26}" group="missiles" transport="equipment" volume="1" tags="equipment missile">
+      <price min="2930" average="3447" max="3964" />
+      <production time="3" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="43" />
+          <ware ware="missilecomponents" amount="13" />
+          <ware ware="smartchips" amount="6" />
+        </primary>
+      </production>
+      <component ref="missile_trc_l_guided_01_mk1_macro" />
+      <container ref="sm_gen_pickup_equipment_01_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Тяжёлая Неупр. ракета Шквал -->
+    <ware id="missile_trc_l_dumbfire_01_mk1" name="{990001,44}" description="{990001,46}" group="missiles" transport="equipment" volume="1" tags="equipment missile">
+      <price min="1936" average="2278" max="2620" />
+      <production time="3" amount="1" method="default" name="{20206,101}">
+        <primary>
+          <ware ware="energycells" amount="38" />
+          <ware ware="missilecomponents" amount="17" />
+        </primary>
+      </production>
+      <component ref="missile_trc_l_dumbfire_01_mk1_macro" />
+      <container ref="sm_gen_pickup_equipment_01_macro" />
+      <use threshold="0.25" />
+    </ware>
+
+    <!-- Импульсная турель Стилет -->
+    <ware id="turret_m_stilet" name="{990001,50}" description="{990001,53}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+      <price min="43277" average="48085" max="52894" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="2" />
+          <ware ware="energycells" amount="75" />
+          <ware ware="metallicmicrolattice" amount="24" />
+          <ware ware="siliconcarbide" amount="3" />
+        </primary>
+      </production>
+      <component ref="turret_m_stilet_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Лучевая турель Вектор -->
+    <ware id="turret_m_vector" name="{990001,60}" description="{990001,63}" group="turrets" transport="equipment" volume="1" tags="equipment turret">
+      <price min="163157" average="181285" max="199414" />
+      <production time="10" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="8" />
+          <ware ware="energycells" amount="283" />
+          <ware ware="metallicmicrolattice" amount="90" />
+          <ware ware="siliconcarbide" amount="10" />
+        </primary>
+      </production>
+      <component ref="turret_m_vector_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Двигатель XL Фрей -->
+    <ware id="engine_trc_xl_allround_01_mk1" name="{990004,1}" description="{990004,2}" transport="equipment" volume="1" tags="engine equipment">
+      <price min="987251" average="1096945" max="1206640" />
+      <production time="30" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="33" />
+          <ware ware="energycells" amount="1131" />
+          <ware ware="metallicmicrolattice" amount="362" />
+          <ware ware="siliconcarbide" amount="38" />
+        </primary>
+      </production>
+      <component ref="engine_trc_xl_allround_01_mk1_macro" />
+      <use threshold="0.5" />
+    </ware>
+
+    <!-- Щит XL Фрей -->
+    <ware id="shield_trc_xl_standard_01_mk2" name="{990004,5}" description="{990004,6}" group="shields" transport="equipment" volume="1" tags="equipment shield">
+      <price min="2657264" average="2952515" max="3247767" />
+      <production time="20" amount="1" method="default" name="{20206,901}">
+        <primary>
+          <ware ware="computronicsubstrate" amount="70" />
+          <ware ware="energycells" amount="9134" />
+          <ware ware="metallicmicrolattice" amount="974" />
+          <ware ware="siliconcarbide" amount="137" />
+        </primary>
+      </production>
+      <component ref="shield_trc_xl_standard_01_mk2_macro" />
+      <use threshold="0.5" />
+    </ware>
+  </add>
+
+  <!-- Хтон У (минералы, газ): чертёж только у игрока. -->
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_02_a']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_02_a']/owner[@faction='holyorder']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_02_a']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_02_a']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_solid_02_a']">
+    <owner faction="ownerless" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_02_a']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_02_a']/owner[@faction='holyorder']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_02_a']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_02_a']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_liquid_02_a']">
+    <owner faction="ownerless" />
+  </add>
+
+  <!-- Хтон Защитник (минералы, газ): чертёж только у GOP. -->
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_b']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_b']/owner[@faction='hatikvah']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_b']/owner[@faction='holyorder']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_b']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_solid_01_b']">
+    <owner faction="paranid" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_b']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_b']/owner[@faction='hatikvah']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_b']/owner[@faction='holyorder']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_b']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_liquid_01_b']">
+    <owner faction="paranid" />
+  </add>
+
+  <!-- Хтон Агрессор (минералы, газ): чертёж только у HOP. -->
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_a']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_a']/owner[@faction='hatikvah']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_a']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_solid_01_a']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_solid_01_a']">
+    <owner faction="holyorder" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_a']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_a']/owner[@faction='hatikvah']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_a']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='ship_par_l_miner_liquid_01_a']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_miner_liquid_01_a']">
+    <owner faction="holyorder" />
+  </add>
+
+  <!-- Одиссей У: чертёж у GOP и Буканьеров. -->
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_02_a']/owner[@faction='alliance']" />
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_02_a']/owner[@faction='holyorder']" />
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_02_a']/owner[@faction='trinity']" />
+
+  <!-- Одиссей Агрессор: чертёж только у HOP. -->
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_a']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_a']/owner[@faction='paranid']" />
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_a']/owner[@faction='trinity']" />
+  <add sel="/wares/ware[@id='ship_par_l_destroyer_01_a']">
+    <owner faction="holyorder" />
+  </add>
+
+  <!-- Одиссей Защитник: чертёж только у HOP. -->
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_b']/owner[@faction='buccaneers']" />
+  <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_b']/owner[@faction='trinity']" />
+</diff>
