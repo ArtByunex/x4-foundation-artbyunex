@@ -149,6 +149,9 @@
 - `029To032` в 29 удалена; соединение 45 ↔ 44 не изменялось. Врата `708To032` в Матрица #101 изначально деактивируются скриптом Timelines (`setup_dlc_timelines.xml`, Gate_MX).
 - Причина неактивности пары 32 ↔ 708: `Timelines_States` деактивирует `Gate_MX`, а `M0Battle_Unlock` падает на `null $Gate_MX` (в `x4debug.txt` ошибки `find_gate`/`set_object_active` по `$Matrix101`).
 - Добавлен `md/kl_gates_unlock.xml`: cue через 10с после `event_game_started` активирует врата в секторах 32, 45 и 708 (включая `Gate_MX`) и пишет в `x4debug.txt` метки `KL v230` с количеством найденных врат.
+- Причина «врата есть, но связей нет»: destination-связи врат задаются в `maps/xu_ep2_universe/galaxy.xml` (`ref="destination"` с путями к `zones.xml`); правок только `zones.xml` недостаточно.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/galaxy.xml`: удалена `ClusterGate029To032`, добавлена `ClusterGate032To045` (источник `Cluster_32_Sector001/Zone004/connection_ClusterGate032To045`, назначение `Cluster_45_Sector001/Zone001/connection_ClusterGate045To032`).
+- В `zones.xml`: `032To029`→`032To045` (Zone004), `029To032` удалена, `045To032` добавлена в Zone001 45; `032To708` в Zone003 и destination `ClusterGate032To708` Timelines не изменялись.
 
 
 
