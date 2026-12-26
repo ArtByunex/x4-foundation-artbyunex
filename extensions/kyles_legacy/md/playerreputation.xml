@@ -3,7 +3,17 @@
   <!-- v026: пороги званий — member +0.50 («друг»), ally +1.00 («союзник») -->
   <replace sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/actions/set_value[@name='$FactionRelation']/@exact">[ [ -1.00, -0.10, true, true, 'enemy', false, null, null, [], [] ], [ -0.10, -0.01, false, true, 'unfriendly', false, null, null, [], [{30003,2004}, {30003,2016}, {30003,2009}]], [ -0.01, +0.01, false, false, 'neutral', false, null, {30003,2005}, [{30003,1004}, {30003,1016}, {30003,1009}], []], [ +0.01, +0.50, true, false, 'friendly', false, {30003,1005}, {30003,2006}, [], []], [ +0.50, +1.00, true, false, 'member', true, {30003,1006}, null, [], [{30003,2023}]], [ +1.00, +1.00, true, true, 'ally', true, null, null, [{30003,1023}], [] ] ]</replace>
 
-  <!-- v026: после старта снимаем звания ниже порога отношения и лицензии вне canholdlicence -->
+  <!-- v026: yaki и scavenger — ванильная таблица диапазонов званий -->
+  <replace sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/cues/library[@name='CalculateFactionRelation']/actions/set_value[@name='$LocalRelation']">
+    <do_if value="$Faction == faction.yaki or $Faction == faction.scavenger">
+      <set_value name="$LocalRelation" exact="[ [ -1.00, -0.10, true, true, 'enemy', false, null, null, [], [] ], [ -0.10, -0.01, false, true, 'unfriendly', false, null, null, [], [{30003,2004}, {30003,2016}, {30003,2009}]], [ -0.01, +0.01, false, false, 'neutral', false, null, {30003,2005}, [{30003,1004}, {30003,1016}, {30003,1009}], []], [ +0.01, +0.10, true, false, 'friendly', true, {30003,1005}, {30003,2006}, [], []], [ +0.10, +0.50, true, true, 'member', true, {30003,1006}, null, [], [{30003,2023}]], [ +0.50, +1.00, true, true, 'ally', false, null, null, [{30003,1023}], [] ] ]"/>
+    </do_if>
+    <do_else>
+      <set_value name="$LocalRelation" exact="md.PlayerReputation.TrackPlayerReputation.$FactionRelation"/>
+    </do_else>
+  </replace>
+
+  <!-- v026: после старта снимаем звания ниже порога и лицензии вне canholdlicence; yaki и scavenger не трогаем -->
   <add sel="/mdscript/cues/cue[@name='TrackPlayerReputation']/cues/cue[@name='PromotionMission']" pos="after">
     <cue name="KL_StartLicenceFix" instantiate="true">
       <delay exact="5s"/>
@@ -11,7 +21,7 @@
         <create_list name="$kl_remove"/>
         <do_all exact="faction.player.heldlicences.count" counter="$i">
           <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
-          <do_if value="$kl_licence.type == 'ceremonyfriend' or $kl_licence.type == 'ceremonyally'">
+          <do_if value="($kl_licence.type == 'ceremonyfriend' or $kl_licence.type == 'ceremonyally') and $kl_licence.faction != faction.yaki and $kl_licence.faction != faction.scavenger">
             <set_value name="$kl_rel" exact="$kl_licence.faction.relationto.{faction.player}"/>
             <do_if value="($kl_licence.type == 'ceremonyfriend' and $kl_rel lt 0.5) or ($kl_licence.type == 'ceremonyally' and $kl_rel lt 1.0)">
               <append_to_list name="$kl_remove" exact="$kl_licence"/>
@@ -25,7 +35,7 @@
         <create_list name="$kl_remove2"/>
         <do_all exact="faction.player.heldlicences.count" counter="$i">
           <set_value name="$kl_licence" exact="faction.player.heldlicences.{$i}"/>
-          <do_if value="not faction.player.canholdlicence.{$kl_licence}">
+          <do_if value="not faction.player.canholdlicence.{$kl_licence} and $kl_licence.faction != faction.yaki and $kl_licence.faction != faction.scavenger">
             <debug_text text="'KL v026 remove licence %s (%s)'.[$kl_licence.type, $kl_licence.faction.name]"/>
             <append_to_list name="$kl_remove2" exact="$kl_licence"/>
           </do_if>

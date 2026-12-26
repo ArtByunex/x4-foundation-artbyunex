@@ -129,6 +129,9 @@
 - Базовые корабли/оборудование (`generaluseship`/`generaluseequipment` без `precursor`, `minrelation="-0.01"`) были доступны с нейтральной репутации — отсюда открытые S-разведчики и гражданские корабли на +20.
 - `libraries/factions.xml`: `minrelation` лицензий `generaluseship`/`generaluseequipment` установлен в 0.5 (+27) для всех фракций, у которых есть эти лицензии (11 базовых + boron, court, freesplit, kaori, loanshark, pioneers, scavenger, split, terran, yaki). Пороги подтверждены UI-картой из DLC-файлов: 0.5=+27, 1.0=+30.
 - В меню покупки чертежей порог показывался по `minrelation` лицензии; у лицензий с `precursor` он оставался ванильным (+10/+20). В `libraries/factions.xml` `minrelation` таких лицензий синхронизирован с порогом `precursor`: `ceremonyfriend` → 0.5 (+27), `ceremonyally` → 1.0 (+30).
+- Строительные модули для остальных фракций: `station_gen_basic`/`station_gen_intermediate` minrelation 1.0 (+30), `station_gen_advanced` уже 1.0.
+- yaki и scavenger (Волновые Стервятники) исключены из всех ограничений репутации: их лицензии в `libraries/factions.xml` не патчатся и остаются ванильными.
+- `md/playerreputation.xml`: для yaki/scavenger в `CalculateFactionRelation` подключается ванильная таблица диапазонов званий; cue `KL_StartLicenceFix` их лицензии не удаляет.
 
 
 
