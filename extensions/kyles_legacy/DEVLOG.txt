@@ -134,6 +134,18 @@
 - `md/playerreputation.xml`: для yaki/scavenger в `CalculateFactionRelation` подключается ванильная таблица диапазонов званий; cue `KL_StartLicenceFix` их лицензии не удаляет.
 
 
+<<< ЗАДАЧА v230: Реорганизация соединений секторов вратами >>>
+
+- Требование: в секторе «Безмолвный свидетель XII» создать новые врата в координатах x=0, y=0, z=100000; соединить их с вратами «Череда Тарка XII», которые соединяются с вратами «Матрица #101»; врата, ведущие в «Выбор Хатиква I», деактивировать или удалить, чтобы «Выбор Хатиква I» не соединялся с «Череда Тарка XII».
+- По v105: «Безмолвный свидетель XII» переименован в «Осуждение Хо» (`Cluster_45_Sector001_macro`); «Выбор Хатиква I» переименован в «Стена I» (`Cluster_29_Sector001_macro`).
+- Соединения врат в map-файлах задаются на уровне кластеров: `connection_ClusterGateXXXToYYY` в `maps/xu_ep2_universe/zones.xml`, объект `props_gates_anc_gate_macro`.
+- Текущие соединения: 29 ↔ 32 (`ClusterGate029To032`, `ClusterGate032To029`); 32 ↔ 33 (`ClusterGate032To033`, `ClusterGate033To032`); 45 ↔ 44 (`ClusterGate045To044`, `ClusterGate044To045`).
+- Не найдено: «Череда Тарка XII» (в `Cluster_32` только сектора XV и XVII) и «Матрица #101» (есть «Матрица #79B» = `Cluster_33`, «Матрица #451» = `Cluster_16`, «Матрица #9» = `Cluster_17`).
+- Уточнено пользователем: «Череда Тарка XII» = `Cluster_32_Sector001_macro` (XV); «Матрица #101» = `cluster_708_Sector001_macro` из `ego_dlc_timelines`.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/zones.xml` (патч `maps/xu_ep2_universe/zones.xml`): `connection_ClusterGate032To029` в `Zone004_Cluster_32_Sector001_macro` переименована в `connection_ClusterGate032To045` (позиция сохранена); `connection_ClusterGate029To032` в `Zone002_Cluster_29_Sector001_macro` удалена; добавлена `connection_ClusterGate045To032` в `Zone003_Cluster_45_Sector001_macro` с offset (0, 0, 100000).
+- Соединение 32 ↔ 708 (Матрица #101) не изменялось. Координаты (0,0,100000) заданы как offset зоны Zone003.
+
+
 
 <<< ЗАДАЧА v027: Отключение категорий чертежей Хатиквы в контекстном меню >>>
 
