@@ -122,29 +122,6 @@
 
 
 
-<<< ЗАДАЧА v230: Реорганизация соединений секторов вратами >>>
-
-- Требование: в секторе «Безмолвный свидетель XII» создать новые врата в координатах x=0, y=0, z=100000; соединить их с вратами «Череда Тарка XII», которые соединяются с вратами «Матрица #101»; врата, ведущие в «Выбор Хатиква I», деактивировать или удалить, чтобы «Выбор Хатиква I» не соединялся с «Череда Тарка XII».
-- По v105: «Безмолвный свидетель XII» переименован в «Осуждение Хо» (`Cluster_45_Sector001_macro`); «Выбор Хатиква I» переименован в «Стена I» (`Cluster_29_Sector001_macro`).
-- Соединения врат в map-файлах задаются на уровне кластеров: `connection_ClusterGateXXXToYYY` в `maps/xu_ep2_universe/zones.xml`, объект `props_gates_anc_gate_macro`.
-- Текущие соединения: 29 ↔ 32 (`ClusterGate029To032`, `ClusterGate032To029`); 32 ↔ 33 (`ClusterGate032To033`, `ClusterGate033To032`); 45 ↔ 44 (`ClusterGate045To044`, `ClusterGate044To045`).
-- Не найдено: «Череда Тарка XII» (в `Cluster_32` только сектора XV и XVII) и «Матрица #101» (есть «Матрица #79B» = `Cluster_33`, «Матрица #451» = `Cluster_16`, «Матрица #9» = `Cluster_17`).
-- Уточнено пользователем: «Череда Тарка XII» = `Cluster_32_Sector001_macro` (XV); «Матрица #101» = `cluster_708_Sector001_macro` из `ego_dlc_timelines`.
-- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/zones.xml` (патч `maps/xu_ep2_universe/zones.xml`): `connection_ClusterGate032To029` в `Zone004_Cluster_32_Sector001_macro` переименована в `connection_ClusterGate032To045` (позиция сохранена); `connection_ClusterGate029To032` в `Zone002_Cluster_29_Sector001_macro` удалена; добавлена `connection_ClusterGate045To032` в `Zone003_Cluster_45_Sector001_macro` с offset (0, 0, 100000).
-- Соединение 32 ↔ 708 (Матрица #101) не изменялось. Координаты (0,0,100000) заданы как offset зоны Zone003.
-- Исправление схемы по уточнению пользователя: `032To029` (Zone004, низ сектора) переименована в `032To708` — врата пары с Матрица #101 на курсе; старые `032To708` (Zone003) переименованы в `032To045` — новые врата 32→45.
-- Новые врата `045To032` добавлены в `Zone001_Cluster_45_Sector001_macro`: координаты сектора (0,0,100000) пересчитаны в локальный offset зоны (-85.554, 0, -15545.406); тип врат `props_gates_anc_gate_macro`, как в Cluster_32.
-- `029To032` в 29 удалена; соединение 45 ↔ 44 не изменялось. Врата `708To032` в Матрица #101 изначально деактивируются скриптом Timelines (`setup_dlc_timelines.xml`, Gate_MX).
-- Причина неактивности пары 32 ↔ 708: `Timelines_States` деактивирует `Gate_MX`, а `M0Battle_Unlock` падает на `null $Gate_MX` (в `x4debug.txt` ошибки `find_gate`/`set_object_active` по `$Matrix101`).
-- Добавлен `md/kl_gates_unlock.xml`: cue через 10с после `event_game_started` активирует врата в секторах 32, 45 и 708 (включая `Gate_MX`) и пишет в `x4debug.txt` метки `KL v230` с количеством найденных врат.
-- Причина «врата есть, но связей нет»: destination-связи врат задаются в `maps/xu_ep2_universe/galaxy.xml` (`ref="destination"` с путями к `zones.xml`); правок только `zones.xml` недостаточно.
-- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/galaxy.xml`: удалена `ClusterGate029To032`, добавлена `ClusterGate032To045` (источник `Cluster_32_Sector001/Zone004/connection_ClusterGate032To045`, назначение `Cluster_45_Sector001/Zone001/connection_ClusterGate045To032`).
-- В `zones.xml`: `032To029`→`032To045` (Zone004), `029To032` удалена, `045To032` добавлена в Zone001 45; `032To708` в Zone003 и destination `ClusterGate032To708` Timelines не изменялись.
-- По уточнению пользователя врата в Cluster_32 поменяны местами: `032To708` (Матрица #101) — в Zone004 (низ, -z), `032To045` (Осуждение Хо) — в Zone003 (верх, +z). Destination `ClusterGate032To708` в Timelines galaxy перенаправлен на Zone004 diff-ом `maps/xu_ep2_universe/galaxy.xml`; новая `ClusterGate032To045` — источник Zone003.
-- Врата `045To032` в Zone001 45 подняты по z на +10000 (offset z=-5545.406) и повёрнуты на 180° вокруг оси Y (quaternion 0,1,0,0).
-
-
-
 <<< ЗАДАЧА v027: Отключение категорий чертежей Хатиквы в контекстном меню >>>
 
 - В `ui.xml` подключён `ui/kl_hatikvah_menu.lua` в окружение меню `ego_detailmonitor`, чтобы изменить только интерфейс торговли чертежами без удаления wares, лицензий или самих чертежей.
@@ -305,6 +282,29 @@
 - `assets/units/size_l/ship_par_l_miner_solid_02.xml` и `ship_par_l_miner_liquid_02.xml` — обновлены теги существующих точек оборудования Хтон У: двигатели `engine large flux`; щиты L `shield large flux`; щиты M `shield medium hittable flux`; турели M `turret medium combat hittable mining flux stilet vector`.
 - Минеральный Хтон У: турель L `con_turret_laser_l_01` получила тег `turret large hittable mining`; точки крепления и геометрия не изменялись.
 - Газовый Хтон У: у шести существующих турелей M удалён тег `mining`; остальные теги и точки крепления не изменялись.
+
+
+<<< ЗАДАЧА v230: Реорганизация соединений секторов вратами >>>
+
+- Требование: в секторе «Безмолвный свидетель XII» создать новые врата в координатах x=0, y=0, z=100000; соединить их с вратами «Череда Тарка XII», которые соединяются с вратами «Матрица #101»; врата, ведущие в «Выбор Хатиква I», деактивировать или удалить, чтобы «Выбор Хатиква I» не соединялся с «Череда Тарка XII».
+- По v105: «Безмолвный свидетель XII» переименован в «Осуждение Хо» (`Cluster_45_Sector001_macro`); «Выбор Хатиква I» переименован в «Стена I» (`Cluster_29_Sector001_macro`).
+- Соединения врат в map-файлах задаются на уровне кластеров: `connection_ClusterGateXXXToYYY` в `maps/xu_ep2_universe/zones.xml`, объект `props_gates_anc_gate_macro`.
+- Текущие соединения: 29 ↔ 32 (`ClusterGate029To032`, `ClusterGate032To029`); 32 ↔ 33 (`ClusterGate032To033`, `ClusterGate033To032`); 45 ↔ 44 (`ClusterGate045To044`, `ClusterGate044To045`).
+- Не найдено: «Череда Тарка XII» (в `Cluster_32` только сектора XV и XVII) и «Матрица #101» (есть «Матрица #79B» = `Cluster_33`, «Матрица #451» = `Cluster_16`, «Матрица #9» = `Cluster_17`).
+- Уточнено пользователем: «Череда Тарка XII» = `Cluster_32_Sector001_macro` (XV); «Матрица #101» = `cluster_708_Sector001_macro` из `ego_dlc_timelines`.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/zones.xml` (патч `maps/xu_ep2_universe/zones.xml`): `connection_ClusterGate032To029` в `Zone004_Cluster_32_Sector001_macro` переименована в `connection_ClusterGate032To045` (позиция сохранена); `connection_ClusterGate029To032` в `Zone002_Cluster_29_Sector001_macro` удалена; добавлена `connection_ClusterGate045To032` в `Zone003_Cluster_45_Sector001_macro` с offset (0, 0, 100000).
+- Соединение 32 ↔ 708 (Матрица #101) не изменялось. Координаты (0,0,100000) заданы как offset зоны Zone003.
+- Исправление схемы по уточнению пользователя: `032To029` (Zone004, низ сектора) переименована в `032To708` — врата пары с Матрица #101 на курсе; старые `032To708` (Zone003) переименованы в `032To045` — новые врата 32→45.
+- Новые врата `045To032` добавлены в `Zone001_Cluster_45_Sector001_macro`: координаты сектора (0,0,100000) пересчитаны в локальный offset зоны (-85.554, 0, -15545.406); тип врат `props_gates_anc_gate_macro`, как в Cluster_32.
+- `029To032` в 29 удалена; соединение 45 ↔ 44 не изменялось. Врата `708To032` в Матрица #101 изначально деактивируются скриптом Timelines (`setup_dlc_timelines.xml`, Gate_MX).
+- Причина неактивности пары 32 ↔ 708: `Timelines_States` деактивирует `Gate_MX`, а `M0Battle_Unlock` падает на `null $Gate_MX` (в `x4debug.txt` ошибки `find_gate`/`set_object_active` по `$Matrix101`).
+- Добавлен `md/kl_gates_unlock.xml`: cue через 10с после `event_game_started` активирует врата в секторах 32, 45 и 708 (включая `Gate_MX`) и пишет в `x4debug.txt` метки `KL v230` с количеством найденных врат.
+- Причина «врата есть, но связей нет»: destination-связи врат задаются в `maps/xu_ep2_universe/galaxy.xml` (`ref="destination"` с путями к `zones.xml`); правок только `zones.xml` недостаточно.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/galaxy.xml`: удалена `ClusterGate029To032`, добавлена `ClusterGate032To045` (источник `Cluster_32_Sector001/Zone004/connection_ClusterGate032To045`, назначение `Cluster_45_Sector001/Zone001/connection_ClusterGate045To032`).
+- В `zones.xml`: `032To029`→`032To045` (Zone004), `029To032` удалена, `045To032` добавлена в Zone001 45; `032To708` в Zone003 и destination `ClusterGate032To708` Timelines не изменялись.
+- По уточнению пользователя врата в Cluster_32 поменяны местами: `032To708` (Матрица #101) — в Zone004 (низ, -z), `032To045` (Осуждение Хо) — в Zone003 (верх, +z). Destination `ClusterGate032To708` в Timelines galaxy перенаправлен на Zone004 diff-ом `maps/xu_ep2_universe/galaxy.xml`; новая `ClusterGate032To045` — источник Zone003.
+- Врата `045To032` в Zone001 45 подняты по z на +10000 (offset z=-5545.406) и повёрнуты на 180° вокруг оси Y (quaternion 0,1,0,0).
+
 
 
 <<< ЗАДАЧА v231: Создание Штаба безопасности ТерраКорп >>>
