@@ -8,8 +8,8 @@
   <!-- Эсминец Антигона: отдельная группа от Аргона. -->
   <replace sel="/ships/ship[@id='antigone_destroyer_l']/@group">ant_destroyer_l</replace>
 
-  <!-- Министерство: отделено от категории Телади. -->
-  <replace sel="/ships/ship[@id='teladi_destroyer_l']/category/@faction">[teladi, scaleplate]</replace>
+  <!-- Категория теладийских эсминцев без Телади: Министерство использует собственный пул min_destroyer_l, Пираты сохраняют доступ. -->
+  <replace sel="/ships/ship[@id='teladi_destroyer_l']/category/@faction">[scaleplate]</replace>
 
   <!-- Категория эсминца Министерства с собственным пулом. -->
   <add sel="/ships">
@@ -23,4 +23,20 @@
     </ship>
   </add>
 
+  <!-- Военные категории Телади переданы Министерству: Телади не может выбирать боевые корабли (scout, fighter, frigate, gunboat, carrier, resupplier). -->
+  <replace sel="/ships/ship[@id='teladi_scout_s']/category/@faction">[ministry, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_fighter_s']/category/@faction">[ministry, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_frigate_m']/category/@faction">[ministry, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_gunboat_m']/category/@faction">[ministry, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_carrier_xl']/category/@faction">[ministry, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_resupplier_xl']/category/@faction">[ministry, scaleplate]</replace>
+
+  <!-- Гражданские категории без Министерства: строитель и торговцы остаются только у Телади и Пиратов. -->
+  <replace sel="/ships/ship[@id='teladi_builder_xl']/category/@faction">[teladi, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_trader_container_l']/category/@faction">[teladi, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_trader_container_m']/category/@faction">[teladi, scaleplate]</replace>
+  <replace sel="/ships/ship[@id='teladi_trader_container_s']/category/@faction">[teladi, scaleplate]</replace>
+
+  <!-- Удаляет ванильную категорию M-торговца Министерства («Чайка»). -->
+  <remove sel="/ships/ship[@id='ministry_trader_container_m']" />
 </diff>

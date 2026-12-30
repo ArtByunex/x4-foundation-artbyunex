@@ -115,4 +115,13 @@
   <!-- Заменяет названия планеты Ниоба и её луны Слеза Нопилео. -->
   <replace sel="/defaults/dataset[@macro='cluster_720_macro']/properties/system/planets/planet[1]/@name">{990003,20}</replace>
   <replace sel="/defaults/dataset[@macro='cluster_720_macro']/properties/system/planets/planet[1]/moons/moon[1]/@name">{990003,21}</replace>
+  <!-- Переименовывает Утреннюю звезду III в Холодную звезду. -->
+  <replace sel="/defaults/dataset[@macro='Cluster_30_macro']/properties/identification/@name">{990003,30}</replace>
+  <replace sel="/defaults/dataset[@macro='Cluster_30_Sector001_macro']/properties/identification">
+    <identification name="{990003,30}" basename="{990003,30}" description="{990003,31}" />
+  </replace>
+  <!-- Убирает римскую цифру IV из названия сектора «Утренняя звезда IV». -->
+  <replace sel="/defaults/dataset[@macro='Cluster_46_Sector001_macro']/properties/identification">
+    <identification name="{20005,1006}" basename="{20005,1006}" description="{990003,32}" />
+  </replace>
 </diff>

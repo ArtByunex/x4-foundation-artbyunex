@@ -117,9 +117,11 @@
 
 
 <<< ЗАДАЧА v026: Ограничение на покупку кораблей и их чертежей по репутации игрока +30 >>>
+
 - `libraries/factions.xml` — для всех 21 фракций основной игры и поддерживаемых DLC повышены пороги званий: `ceremonyfriend` с `0.01` (+10) до `0.5` (+27), `ceremonyally` с `0.1` (+20) до `1.0` (+30).
 - Лицензии военных кораблей и оборудования, а также капитальных кораблей и оборудования сохраняют штатные предварительные условия `ceremonyfriend` / `ceremonyally`; поэтому доступ к их покупке теперь открывается на +27 и +30 соответственно. Базовые лицензии и общая шкала отношений не изменялись.
-
+- `libraries/wares.xml` — для ware `ship_gen_m_corvette_01` (Посланник, макрос `ship_gen_m_corvette_01_macro`, владельцы argon и ministry) ванильное ограничение `<restriction licence="envoy_access" />` заменено на `<restriction licence="capitalship" />`: покупка корабля и его чертежа требует лицензию на капитальные корабли продающей фракции, при репутации +30 (`minrelation="1.0"`, предусловие `ceremonyally`). Правка действует и в существующих сохранениях, где лицензия `envoy_access` уже выдана.
+- Осознанные границы правки: вариант Cypher `ship_gen_m_corvette_02` (владелец scaleplate) не тронут — Scale Plate лицензию `envoy_access` не выдаёт, корабль недоступен игроку и в ванили; уникальное оборудование Посланника (двигатели `engine_arg_m_corvette_01_mk1/mk2` и `engine_tel_m_corvette_01_mk1/mk2`, щит `shield_gen_m_corvette_01_mk1`, турели `turret_gen_m_disabler_01_mk1` и `turret_gen_m_shieldpierce_01_mk1`, орудия `weapon_gen_m_disabler_01_mk1` и `weapon_gen_m_shieldpierce_01_mk1`) оставлено на `envoy_access` — задача v026 касается кораблей и их чертежей.
 
 
 <<< ЗАДАЧА v027: Отключение категорий чертежей Хатиквы в контекстном меню >>>
@@ -282,3 +284,52 @@
 - `assets/units/size_l/ship_par_l_miner_solid_02.xml` и `ship_par_l_miner_liquid_02.xml` — обновлены теги существующих точек оборудования Хтон У: двигатели `engine large flux`; щиты L `shield large flux`; щиты M `shield medium hittable flux`; турели M `turret medium combat hittable mining flux stilet vector`.
 - Минеральный Хтон У: турель L `con_turret_laser_l_01` получила тег `turret large hittable mining`; точки крепления и геометрия не изменялись.
 - Газовый Хтон У: у шести существующих турелей M удалён тег `mining`; остальные теги и точки крепления не изменялись.
+
+
+<<< ЗАДАЧА v230: Реорганизация соединений секторов вратами >>>
+
+- Требование: в секторе «Безмолвный свидетель XII» создать новые врата в координатах x=0, y=0, z=100000; соединить их с вратами «Череда Тарка XII», которые соединяются с вратами «Матрица #101»; врата, ведущие в «Выбор Хатиква I», деактивировать или удалить, чтобы «Выбор Хатиква I» не соединялся с «Череда Тарка XII».
+- По v105: «Безмолвный свидетель XII» переименован в «Осуждение Хо» (`Cluster_45_Sector001_macro`); «Выбор Хатиква I» переименован в «Стена I» (`Cluster_29_Sector001_macro`).
+- Соединения врат в map-файлах задаются на уровне кластеров: `connection_ClusterGateXXXToYYY` в `maps/xu_ep2_universe/zones.xml`, объект `props_gates_anc_gate_macro`.
+- Текущие соединения: 29 ↔ 32 (`ClusterGate029To032`, `ClusterGate032To029`); 32 ↔ 33 (`ClusterGate032To033`, `ClusterGate033To032`); 45 ↔ 44 (`ClusterGate045To044`, `ClusterGate044To045`).
+- Не найдено: «Череда Тарка XII» (в `Cluster_32` только сектора XV и XVII) и «Матрица #101» (есть «Матрица #79B» = `Cluster_33`, «Матрица #451» = `Cluster_16`, «Матрица #9» = `Cluster_17`).
+- Уточнено пользователем: «Череда Тарка XII» = `Cluster_32_Sector001_macro` (XV); «Матрица #101» = `cluster_708_Sector001_macro` из `ego_dlc_timelines`.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/zones.xml` (патч `maps/xu_ep2_universe/zones.xml`): `connection_ClusterGate032To029` в `Zone004_Cluster_32_Sector001_macro` переименована в `connection_ClusterGate032To045` (позиция сохранена); `connection_ClusterGate029To032` в `Zone002_Cluster_29_Sector001_macro` удалена; добавлена `connection_ClusterGate045To032` в `Zone003_Cluster_45_Sector001_macro` с offset (0, 0, 100000).
+- Соединение 32 ↔ 708 (Матрица #101) не изменялось. Координаты (0,0,100000) заданы как offset зоны Zone003.
+- Исправление схемы по уточнению пользователя: `032To029` (Zone004, низ сектора) переименована в `032To708` — врата пары с Матрица #101 на курсе; старые `032To708` (Zone003) переименованы в `032To045` — новые врата 32→45.
+- Новые врата `045To032` добавлены в `Zone001_Cluster_45_Sector001_macro`: координаты сектора (0,0,100000) пересчитаны в локальный offset зоны (-85.554, 0, -15545.406); тип врат `props_gates_anc_gate_macro`, как в Cluster_32.
+- `029To032` в 29 удалена; соединение 45 ↔ 44 не изменялось. Врата `708To032` в Матрица #101 изначально деактивируются скриптом Timelines (`setup_dlc_timelines.xml`, Gate_MX).
+- Причина неактивности пары 32 ↔ 708: `Timelines_States` деактивирует `Gate_MX`, а `M0Battle_Unlock` падает на `null $Gate_MX` (в `x4debug.txt` ошибки `find_gate`/`set_object_active` по `$Matrix101`).
+- Добавлен `md/kl_gates_unlock.xml`: cue через 10с после `event_game_started` активирует врата в секторах 32, 45 и 708 (включая `Gate_MX`) и пишет в `x4debug.txt` метки `KL v230` с количеством найденных врат.
+- Причина «врата есть, но связей нет»: destination-связи врат задаются в `maps/xu_ep2_universe/galaxy.xml` (`ref="destination"` с путями к `zones.xml`); правок только `zones.xml` недостаточно.
+- Добавлен diff `extensions/kyles_legacy/maps/xu_ep2_universe/galaxy.xml`: удалена `ClusterGate029To032`, добавлена `ClusterGate032To045` (источник `Cluster_32_Sector001/Zone004/connection_ClusterGate032To045`, назначение `Cluster_45_Sector001/Zone001/connection_ClusterGate045To032`).
+- В `zones.xml`: `032To029`→`032To045` (Zone004), `029To032` удалена, `045To032` добавлена в Zone001 45; `032To708` в Zone003 и destination `ClusterGate032To708` Timelines не изменялись.
+- По уточнению пользователя врата в Cluster_32 поменяны местами: `032To708` (Матрица #101) — в Zone004 (низ, -z), `032To045` (Осуждение Хо) — в Zone003 (верх, +z). Destination `ClusterGate032To708` в Timelines galaxy перенаправлен на Zone004 diff-ом `maps/xu_ep2_universe/galaxy.xml`; новая `ClusterGate032To045` — источник Zone003.
+- Врата `045To032` в Zone001 45 подняты по z на +10000 (offset z=-5545.406) и повёрнуты на 180° вокруг оси Y (quaternion 0,1,0,0).
+
+
+
+<<< ЗАДАЧА v231: Создание Штаба безопасности ТерраКорп >>>
+
+- `extensions/kyles_legacy/libraries/god.xml` — добавлена GOD-станция `arg_defence_cluster_29_sector001_terracorp` в `Cluster_29_Sector001_macro` («Обитель света»): аргонская защитная платформа по образцу существующих платформ сектора, owner/select `argon`, tags `[defence]`.
+- Позиция станции — `x=25000, y=0, z=40000`, `safepos=false`; `name`/`description` и вложенный `<name>` используют `{990002,8}` из `t/0001-L007.xml`, текст локализации не добавлялся.
+- Комплектация полная и детерминированная: `<level exact="1.0" />`, `<variation exact="0" />`.
+
+
+
+<<< ЗАДАЧА v232: Реорганизация флотов Телади и Министерства финансов >>>
+
+- Требование: Телади позиционируют себя как не военная раса — у них удалены все боевые корабли, включая S всех типов и XL «Вспомогательный» («Аист», класс resupplier); Телади производят и используют исключительно гражданские корабли. У Министерства финансов наоборот: убраны все гражданские корабли, оставлены только боевые.
+- Механика выбора кораблей NPC: продажи на верфях определяются владельцами (`owner`) в `libraries/wares.xml`; состав флотов — связкой `libraries/shipgroups.xml` (пул макросов) → `libraries/ships.xml` (category: faction/tags/size) → `libraries/jobs.xml` (`<select faction/tags/size>`); поэтому фракции переключены обоими рычагами.
+- `libraries/wares.xml` — изменены владельцы 26 wares. Боевые Телади переданы Министерству: «Феникс Агрессор» `ship_tel_l_destroyer_01_a`, «Коршун Агрессор» `ship_tel_m_frigate_01_a`, «Сапсан Агрессор» `ship_tel_m_bomber_01_a`, «Канюк Агрессор» `ship_tel_s_fighter_02_a`, «Кондор Агрессор» `ship_tel_xl_carrier_01_a`, «Аист Агрессор» `ship_tel_xl_resupplier_01_a` (owner teladi → ministry); у смешанных боевых снята только доля Телади: «Феникс У» `ship_tel_l_destroyer_02_a` (Министерство сохранено), «Сокол Агрессор» `ship_tel_s_fighter_01_a` (Хатиква, Пираты), «Пустельга Агрессор» `ship_tel_s_scout_01_a` (Союз, Хатиква, Пираты), «Кайра Агрессор» `ship_tel_s_scout_02_a` (Союз).
+- `libraries/wares.xml` — гражданские wares Министерства переданы Телади (полная замена owner ministry → teladi, иначе стали бы общедоступными): «Пеликан Защитник» `ship_tel_l_trans_container_01_b`, «Белая цапля Защитник» `ship_tel_l_trans_container_02_b`, «Крачка Защитник» `ship_tel_m_trans_container_01_b`, «Крачка У» `ship_tel_m_trans_container_02_b`, «Чайка Агрессор» `ship_tel_m_trans_container_03_a`, `ship_tel_s_trans_container_02_a`, «Альбатрос Защитник» `ship_tel_xl_builder_01_b`. У смешанных гражданских снята только доля Министерства: минеральные и газовые «Журавль» и «Манорина» (`_01_b`, `_02_a`), «Сорока (Минералы)» `ship_tel_s_miner_solid_01_a`, «Белая цапля У» `ship_tel_l_trans_container_03_a`, «Сорока Защитник» `ship_tel_s_trans_container_01_b` (Хатиква/Телади сохранены).
+- `libraries/shipgroups.xml` — в этой задаче не изменялся: боевые группы Телади сохранены полными, потому что Министерство финансов выбирает свои боевые корабли из тех же групп через ships.xml; опустошение групп сломало бы эскорты и миссии Министерства. Существующий пул эсминцев Министерства `min_destroyer_l` («Феникс У» 80% + «Феникс Защитник» 20%) остаётся единственным источником эсминцев Министерства.
+- `libraries/ships.xml` — военные категории Телади сменены с `[teladi, ...]` на `[ministry, scaleplate]`: `teladi_scout_s`, `teladi_fighter_s`, `teladi_frigate_m`, `teladi_gunboat_m`, `teladi_carrier_xl`, `teladi_resupplier_xl`. Категория эсминцев `teladi_destroyer_l` установлена в `[scaleplate]` — у Министерства собственный пул `min_destroyer_l`, у Телади доступа нет. Гражданские категории очищены от Министерства: `teladi_builder_xl`, `teladi_trader_container_l/m/s` → `[teladi, scaleplate]`. Пираты («Калечная плита») сохраняют доступ к теладийским корпусам.
+- `libraries/jobs.xml` — 21 военный job Телади отключён (`disabled="true"`): патрули `teladi_carrier_patrol_xl_phase2/cluster`, `teladi_destroyer_patrol_l_*` (3), `teladi_fighter_patrol_s_zone_exp` (+mission), `teladi_scout_patrol_s`; эскорты `teladi_destroyer_escort_l` (+3 варианта), `teladi_frigate_escort_m`, `teladi_fighter_escort_s_carrier/frigate/patrol`, `teladi_resupplier_escort_xl`, `teladi_fighter_escort_s_miningfleet`; `teladi_resourcescout_s_deepspace_single` (разведчик на боевом корпусе), `teladi_staticdefense_engineer_m`, `teladi_staticdefense_minelayer_s`. Штатный `teladi_resupplier_xl` уже был отключён в ванили.
+- `libraries/jobs.xml` — 8 гражданских job Министерства отключены: `ministry_tech_trader_m`, `ministry_food_trader_s`, `ministry_medical_trader_s`, `ministry_stationtrader_m/l`, `ministry_construction_vessel_xl` (+focused, +playeronly).
+- Отключение `teladi_fighter_escort_s_miningfleet` осознанное: майнинговые флоты Телади продолжают работу без боевого эскорта (на них ссылаются 8 живых майнинговых job — ссылка на отключённый job безопасна).
+- Осознанные последствия: сектора Телади без военных патрулей и полицейских эскортов (станции защищены только штатными турелями и оборонительными модулями); Министерство не строит станции и не торгует собственными кораблями; Буканьеры/Калечная плита продолжают использовать теладийские корпуса через собственные группы и владельцы wares.
+- Тестирование по логу `x4debug.txt`: все 29 правок отключения в `libraries/jobs.xml` не применились — движок патчей X4 не добавляет атрибуты через `sel=".../@disabled"` (29 ошибок «No matching node for path ... /@disabled», отключённые job'ы продолжали работать; состав флотов держался только на правках `libraries/ships.xml`, поэтому результат выглядел рабочим).
+- Причина «Чайки» у Министерства финансов: ванильная категория `ministry_trader_container_m` (группа `tel_trader_container_m_ministry`, единственный макрос `ship_tel_m_trans_container_03_a`, теги `[trader, container, mission, exclusive]`) не была затронута задачей, и живой job `ministry_tech_trader_m` продолжал порождать «Чайку» — продажи были перекрыты только в `libraries/wares.xml`.
+- `libraries/jobs.xml` — 29 правок отключения переведены на штатный механизм добавления атрибута: `<add sel="/jobs/job[@id='...']" type="@disabled">true</add>` (формат из ванильного `extensions/ego_dlc_timelines/md/placedobjects.xml`). 21 военный job Телади и 8 гражданских job Министерства теперь отключаются реально, спам «No ship generated» в логе прекращается.
+- `libraries/ships.xml` — удалена ванильная категория `ministry_trader_container_m`: у Министерства не остаётся ни одной гражданской категории, «Чайка» больше не порождается ни job'ами, ни миссиями; группа `tel_trader_container_m_ministry` в `libraries/shipgroups.xml` остаётся без потребителей.

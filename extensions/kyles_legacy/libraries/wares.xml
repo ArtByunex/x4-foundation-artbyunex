@@ -22,9 +22,6 @@
   <replace sel="/wares/ware[@id='modpart_shipnanoweave_t3']/price"><price min="30000" average="40000" max="49000" /></replace>
   <replace sel="/wares/ware[@id='modpart_weaponchamber_t3']/price"><price min="46000" average="48000" max="71000" /></replace>
 
-  <!-- Чертёж Фрей удалён из экономики (отключено до конца тестов).
-  <remove sel="/wares/ware[@id='ship_lint_carrier_freyr_ware']" />-->
-
   <!-- Убираем владельца Terran у авианосца Фрей. -->
   <remove sel="/wares/ware[@id='ship_lint_carrier_freyr_ware']/owner[@faction='terran']" />
   <add sel="/wares/ware[@id='ship_lint_carrier_freyr_ware']">
@@ -290,4 +287,80 @@
   <!-- Одиссей Защитник: чертёж только у HOP. -->
   <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_b']/owner[@faction='buccaneers']" />
   <remove sel="/wares/ware[@id='ship_par_l_destroyer_01_b']/owner[@faction='trinity']" />
+
+  <!-- Боевые корабли Телади переданы Министерству финансов: единственный владелец teladi меняется на ministry. -->
+  <remove sel="/wares/ware[@id='ship_tel_l_destroyer_01_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_l_destroyer_01_a']">
+    <owner faction="ministry" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_m_frigate_01_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_m_frigate_01_a']">
+    <owner faction="ministry" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_m_bomber_01_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_m_bomber_01_a']">
+    <owner faction="ministry" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_s_fighter_02_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_s_fighter_02_a']">
+    <owner faction="ministry" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_xl_carrier_01_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_xl_carrier_01_a']">
+    <owner faction="ministry" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_xl_resupplier_01_a']/owner[@faction='teladi']" />
+  <add sel="/wares/ware[@id='ship_tel_xl_resupplier_01_a']">
+    <owner faction="ministry" />
+  </add>
+
+  <!-- Боевые корабли со смешанными владельцами: снята только доля Телади, остальные владельцы сохранены. -->
+  <remove sel="/wares/ware[@id='ship_tel_l_destroyer_02_a']/owner[@faction='teladi']" />
+  <remove sel="/wares/ware[@id='ship_tel_s_fighter_01_a']/owner[@faction='teladi']" />
+  <remove sel="/wares/ware[@id='ship_tel_s_scout_01_a']/owner[@faction='teladi']" />
+  <remove sel="/wares/ware[@id='ship_tel_s_scout_02_a']/owner[@faction='teladi']" />
+
+  <!-- Гражданские wares, принадлежавшие только Министерству, переданы Телади (иначе станут общедоступными). -->
+  <remove sel="/wares/ware[@id='ship_tel_l_trans_container_01_b']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_l_trans_container_01_b']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_l_trans_container_02_b']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_l_trans_container_02_b']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_m_trans_container_01_b']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_m_trans_container_01_b']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_m_trans_container_02_b']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_m_trans_container_02_b']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_m_trans_container_03_a']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_m_trans_container_03_a']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_s_trans_container_02_a']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_s_trans_container_02_a']">
+    <owner faction="teladi" />
+  </add>
+  <remove sel="/wares/ware[@id='ship_tel_xl_builder_01_b']/owner[@faction='ministry']" />
+  <add sel="/wares/ware[@id='ship_tel_xl_builder_01_b']">
+    <owner faction="teladi" />
+  </add>
+
+  <!-- Гражданские wares со смешанными владельцами: снята только доля Министерства. -->
+  <remove sel="/wares/ware[@id='ship_tel_l_miner_liquid_01_b']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_l_miner_liquid_02_a']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_l_miner_solid_01_b']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_l_miner_solid_02_a']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_m_miner_liquid_01_b']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_m_miner_solid_01_b']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_s_miner_solid_01_a']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_l_trans_container_03_a']/owner[@faction='ministry']" />
+  <remove sel="/wares/ware[@id='ship_tel_s_trans_container_01_b']/owner[@faction='ministry']" />
+
+  <!-- Посланник: покупка по лицензии капитальных кораблей (+30) вместо скрытой лицензии envoy_access. -->
+  <replace sel="/wares/ware[@id='ship_gen_m_corvette_01']/restriction/@licence">capitalship</replace>
 </diff>
