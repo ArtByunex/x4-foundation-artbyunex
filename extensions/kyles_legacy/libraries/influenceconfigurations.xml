@@ -4,10 +4,7 @@
   <add sel="/influencelistconfigurations">
 
     <!-- Обездвиживание тяжёлых кораблей: обнуляет скорость, тягу и поворот, гасит форсаж и круизный привод -->
-    <influencelist id="kl_immobilize_l"
-                   name="Полное обездвиживание"
-                   description="Попадание импульса блокирует маршевые и маневровые двигатели, форсаж и круизный привод тяжёлого корабля."
-                   icon="heavy_engine_disruption">
+    <influencelist id="kl_immobilize_l" name="{990000,17}" description="{990000,18}" icon="heavy_engine_disruption">
 
       <!-- Список действует только на корабли классов L и XL -->
       <influences classes="ship_l ship_xl">
@@ -24,49 +21,49 @@
 
         <!-- Максимальная скорость вперёд: 0 сразу, держится 5 с, затем возврат к норме за 7 с -->
         <influence type="maxforwardspeed">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Максимальная скорость назад: та же схема, что и вперёд -->
         <influence type="maxreversespeed">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Тяга вперёд: 0 — корабль не может разогнаться -->
         <influence type="forwardacceleration">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Тяга назад: 0 — корабль не может затормозить двигателем -->
         <influence type="reverseacceleration">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Боковая тяга: 0 — манёвр вбок невозможен -->
         <influence type="strafeacceleration">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Максимальная скорость бокового сдвига: 0 — снос корпуса вбок исключён -->
         <influence type="maxstrafespeed">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Ускорение поворота: 0 — корабль не начинает вращение -->
         <influence type="steeringacceleration">
-          <profile type="envelope" startvalue="0" sustainvalue="0" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
         <!-- Остаточная скорость поворота 5 %: корпус почти замирает, но не ломает работу ИИ -->
         <influence type="maxsteeringspeed">
-          <profile type="envelope" startvalue="0.05" sustainvalue="0.05" endvalue="1"
+          <profile type="envelope" startvalue="1" sustainvalue="0.05" endvalue="1"
                    attackduration="0" sustainduration="5" releaseduration="7" />
         </influence>
 
