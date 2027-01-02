@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_gop_mods">
+  <cues>
+    <cue name="Apply_GOP_Exclusive_Mods" instantiate="true" namespace="this">
+      <conditions>
+        <check_all>
+          <!-- Активация боевого корабля GOP. -->
+          <event_job_ship_activated />
+          <check_value value="event.param.trueowner == faction.paranid" />
+          <check_value value="event.param.isclass.ship" />
+          <check_value value="event.param.primarypurpose == purpose.fight" />
+        </check_all>
+      </conditions>
+      <actions>
+        <!-- Корпус: XL/L/M — «Подпорка», S — «Нанотрубка». -->
+        <do_if value="event.param.isclass.[class.ship_xl,class.ship_l,class.ship_m]">
+          <add_equipment_mods object="event.param">
+            <ship ware="ware.mod_ship_maxhull_01_mk1" />
+          </add_equipment_mods>
+        </do_if>
+        <do_elseif value="event.param.isclass.ship_s">
+          <add_equipment_mods object="event.param">
+            <ship ware="ware.mod_ship_mass_01_mk3" />
+          </add_equipment_mods>
+        </do_elseif>
+
+        <!-- Щиты: XL — «Павеза», остальные — «Таджет». -->
+        <set_value name="$ShieldMod" exact="ware.mod_shield_capacity_02_mk3" />
+        <do_if value="event.param.isclass.ship_xl">
+          <set_value name="$ShieldMod" exact="ware.mod_shield_capacity_01_mk3" />
+        </do_if>
+        <set_value name="$ShieldGroups" exact="[]" />
+        <do_for_each in="event.param.shields.all.list" name="$Shield">
+          <do_if value="$Shield.grouptag and (not $ShieldGroups.indexof.{$Shield.grouptag})">
+            <add_equipment_mods object="event.param">
+              <shield ware="$ShieldMod" context="'..'" group="$Shield.grouptag" />
+            </add_equipment_mods>
+            <append_to_list name="$ShieldGroups" exact="$Shield.grouptag" />
+          </do_if>
+        </do_for_each>
+        <do_if value="not event.param.hasshieldmod">
+          <add_equipment_mods object="event.param">
+            <shield ware="$ShieldMod" />
+          </add_equipment_mods>
+        </do_if>
+        <remove_value name="$ShieldGroups" />
+        <remove_value name="$ShieldMod" />
+
+        <!-- Этот блок ставит «Викас» на двигатель каждого боевого корабля GOP независимо от его класса. -->
+        <add_equipment_mods object="event.param">
+          <engine ware="ware.mod_engine_travelthrust_01_mk3" />
+        </add_equipment_mods>
+
+        <!-- Модификация оружия по классу корабля. -->
+        <do_if value="event.param.isclass.ship_l">
+          <set_value name="$WeaponMod" exact="ware.mod_weapon_damage_01_mk3" />
+        </do_if>
+        <do_elseif value="event.param.isclass.ship_m">
+          <set_value name="$WeaponMod" exact="ware.mod_weapon_damage_02_mk3" />
+        </do_elseif>
+        <do_elseif value="event.param.isclass.ship_s">
+          <set_value name="$WeaponMod" exact="ware.mod_weapon_surfaceelement_01_mk3" />
+        </do_elseif>
+
+        <!-- Применение: по grouptag, слоты без группы — по macro. -->
+        <do_if value="@$WeaponMod">
+          <set_value name="$WeaponGroups" exact="[]" />
+          <do_for_each in="event.param.weapons.all.list" name="$Weapon">
+            <do_if value="$Weapon.grouptag and (not $WeaponGroups.indexof.{$Weapon.grouptag})">
+              <add_equipment_mods object="event.param">
+                <weapon ware="$WeaponMod" context="'..'" group="$Weapon.grouptag" />
+              </add_equipment_mods>
+              <append_to_list name="$WeaponGroups" exact="$Weapon.grouptag" />
+              <!-- Диагностика оружейных групп. -->
+              <debug_text text="'KL GOP WEAPON GROUP: ' + $Weapon.knownname + ' [' + $Weapon.grouptag + ']'" filter="scripts" />
+            </do_if>
+            <do_elseif value="not $Weapon.grouptag and $Weapon.macro">
+              <!-- Слоты без группы модифицируются каждый. -->
+              <add_equipment_mods object="event.param">
+                <weapon ware="$WeaponMod" macro="$Weapon.macro" />
+              </add_equipment_mods>
+              <!-- Диагностика слотов без группы. -->
+              <debug_text text="'KL GOP WEAPON MACRO: ' + $Weapon.knownname + ' [' + $Weapon.macro + ']'" filter="scripts" />
+            </do_elseif>
+          </do_for_each>
+          <remove_value name="$WeaponGroups" />
+        </do_if>
+        <remove_value name="$WeaponMod" />
+
+        <!-- Диагностика активации корабля GOP. -->
+        <debug_text text="'KL GOP MODS: class=%s ship=%s'.[event.param.class,event.param.knownname]" context="true" filter="scripts" />
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

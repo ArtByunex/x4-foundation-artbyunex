@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_persistent_characters">
+  <cues>
+
+    <!-- Джулиан занимает офисный слот; роль пилота задаётся отдельно. -->
+    <cue name="Create_Persistent_Julian_Station_POC">
+      <conditions>
+        <event_cue_signalled cue="md.Setup.GameStart"/>
+      </conditions>
+      <actions>
+
+        <!-- Открываем известные Бреннанам сектора Яки и их станции. -->
+        <set_value name="$YakiSectors" exact="[
+            macro.cluster_112_sector001_macro,
+            macro.cluster_112_sector002_macro]"/>
+        <run_actions ref="md.LIB_Generic.UncoverMap_SectorsAndGates">
+          <param name="InitialMap" value="$YakiSectors"/>
+          <param name="UncoverAllStations" value="true"/>
+        </run_actions>
+
+        <!-- Создаём постоянного персонажа только один раз. -->
+        <do_if value="not md.$PersistentCharacters.$KyleLegacyJulian?">
+          <create_cue_actor name="$KyleLegacyJulian" cue="namespace" ref="kyles_legacy_julian_officer">
+            <name name="'{990000,6}'"/>
+            <owner exact="faction.yaki"/>
+            <skills>
+              <skill type="management" exact="15"/>
+              <skill type="morale" exact="15"/>
+              <skill type="piloting" exact="15"/>
+              <skill type="engineering" exact="6"/>
+              <skill type="boarding" exact="3"/>
+            </skills>
+          </create_cue_actor>
+          <set_entity_traits entity="$KyleLegacyJulian" missionactor="true" customhandler="true" subtitlename="true"/>
+          <set_entity_type entity="$KyleLegacyJulian" type="entitytype.officer"/>
+          <set_value name="md.$PersistentCharacters.$KyleLegacyJulian" exact="$KyleLegacyJulian"/>
+        </do_if>
+        <do_else>
+          <set_value name="$KyleLegacyJulian" exact="md.$PersistentCharacters.$KyleLegacyJulian"/>
+        </do_else>
+        <!-- Находим полноценную станцию Яки, исключая малые доки. -->
+        <find_station_by_true_owner name="$YakiStation" faction="faction.yaki" space="player.galaxy">
+          <match_dock walkable="true"/>
+        </find_station_by_true_owner>
+        <do_if value="$YakiStation">
+          <!-- Создаём постоянный интерьер по стандартной схеме игры. -->
+        <set_value name="$JulianCorridorMacro" exact="macro.room_arg_corridor_02_macro"/>
+          <set_value name="$JulianRoomMacro" exact="macro.room_gen_managersoffice_01_macro"/>
+          <set_value name="$JulianInteriorName" exact="readtext.{990000}.{8}" comment="Локализованный офис Джулиана Бреннана"/>
+          <create_dynamic_interior roomname="$JulianRoom" object="$YakiStation" name="$JulianInteriorName" corridor="$JulianCorridorMacro" room="$JulianRoomMacro" corridorname="$JulianCorridor" interiorname="$JulianInterior" persistent="true"/>
+          <!-- Сначала используем стандартный слот управления. -->
+          <find_npc_slot name="$JulianPotentialSlots" excludefilled="false" object="$JulianRoom" multiple="true"/>
+          <do_for_each in="$JulianPotentialSlots" name="$JulianSlot">
+            <do_if value="$JulianSlot.name == 'con_control01'">
+              <set_value name="$JulianTargetSlot" exact="$JulianSlot"/>
+            </do_if>
+          </do_for_each>
+          <!-- Если он занят, используем любой свободный слот. -->
+          <do_if value="not $JulianTargetSlot?">
+            <set_value name="$JulianTargetSlot" exact="$JulianPotentialSlots.random"/>
+          </do_if>
+          <do_if value="$JulianTargetSlot">
+            <signal_cue_instantly cue="md.NPC_Instantiation.NPC_Placement_Manager" param="['add_definition', $KyleLegacyJulian, table[
+                                                                                                                                $requestercue = namespace,
+                                                                                                                                $priority = 100,
+                                                                                                                                $location = $JulianTargetSlot]
+                                                                                                                                ]"/>
+</do_if>
+          <do_else>
+          </do_else>
+        <!-- Элла занимает сюжетный слот con_npc_01 у окна. -->
+        <do_if value="not md.$PersistentCharacters.$KyleLegacyElla?">
+          <create_cue_actor name="$KyleLegacyElla" cue="namespace" ref="kyles_legacy_ella_engineer">
+            <name name="'{990000,7}'"/>
+            <owner exact="faction.yaki"/>
+            <skills>
+              <skill type="engineering" exact="15"/>
+              <skill type="morale" exact="10"/>
+              <skill type="management" exact="6"/>
+              <skill type="piloting" exact="5"/>
+              <skill type="boarding" exact="3"/>
+            </skills>
+          </create_cue_actor>
+          <set_entity_traits entity="$KyleLegacyElla" missionactor="true" customhandler="true" subtitlename="true"/>
+          <set_entity_type entity="$KyleLegacyElla" type="entitytype.engineer"/>
+          <set_value name="md.$PersistentCharacters.$KyleLegacyElla" exact="$KyleLegacyElla"/>
+        </do_if>
+        <do_else>
+          <set_value name="$KyleLegacyElla" exact="md.$PersistentCharacters.$KyleLegacyElla"/>
+        </do_else>
+        <!-- Вира — мать Эллы и врач. Пока используется любой свободный слот. -->
+        <do_if value="not md.$PersistentCharacters.$KyleLegacyVira?">
+          <create_cue_actor name="$KyleLegacyVira" cue="namespace" ref="kyles_legacy_vira_doctor">
+            <name name="'{990000,14}'"/>
+            <owner exact="faction.yaki"/>
+            <skills>
+              <skill type="engineering" exact="3"/>
+              <skill type="morale" exact="15"/>
+              <skill type="management" exact="9"/>
+              <skill type="piloting" exact="3"/>
+              <skill type="boarding" exact="3"/>
+            </skills>
+          </create_cue_actor>
+          <set_entity_traits entity="$KyleLegacyVira" missionactor="true" customhandler="true" subtitlename="true"/>
+          <set_entity_type entity="$KyleLegacyVira" type="entitytype.doctor"/>
+          <set_value name="md.$PersistentCharacters.$KyleLegacyVira" exact="$KyleLegacyVira"/>
+        </do_if>
+        <do_else>
+          <set_value name="$KyleLegacyVira" exact="md.$PersistentCharacters.$KyleLegacyVira"/>
+        </do_else>
+        <!-- Размещаем Эллу в сюжетном слоте con_npc_01. -->
+        <find_npc_slot name="$EllaPotentialSlots" excludefilled="false" object="$JulianRoom" multiple="true"/>
+        <do_for_each in="$EllaPotentialSlots" name="$EllaSlot">
+          <do_if value="$EllaSlot.name == 'con_npc_01'">
+            <set_value name="$EllaTargetSlot" exact="$EllaSlot"/>
+          </do_if>
+        </do_for_each>
+        <do_if value="$EllaTargetSlot">
+          <signal_cue_instantly cue="md.NPC_Instantiation.NPC_Placement_Manager" param="['add_definition', $KyleLegacyElla, table[
+                                                                                                                                $requestercue = namespace,
+                                                                                                                                $priority = 110,
+                                                                                                                                $location = $EllaTargetSlot]
+                                                                                                                                ]"/>
+        </do_if>
+        <do_else>
+        </do_else>
+        <!-- Размещаем Виру в свободном слоте, кроме слотов Джулиана и Эллы. -->
+        <find_npc_slot name="$ViraPotentialSlots" excludefilled="false" object="$JulianRoom" multiple="true"/>
+        <do_for_each in="$ViraPotentialSlots" name="$ViraSlot">
+          <do_if value="$ViraSlot.name != 'con_control01' and $ViraSlot.name != 'con_npc_01'">
+            <do_if value="not $ViraTargetSlot?">
+              <set_value name="$ViraTargetSlot" exact="$ViraSlot"/>
+            </do_if>
+          </do_if>
+        </do_for_each>
+        <do_if value="not $ViraTargetSlot?">
+          <set_value name="$ViraTargetSlot" exact="$ViraPotentialSlots.random"/>
+        </do_if>
+        <do_if value="$ViraTargetSlot">
+          <signal_cue_instantly cue="md.NPC_Instantiation.NPC_Placement_Manager" param="['add_definition', $KyleLegacyVira, table[
+                                                                                                                                $requestercue = namespace,
+                                                                                                                                $priority = 120,
+                                                                                                                                $location = $ViraTargetSlot]
+                                                                                                                                ]"/>
+        </do_if>
+        <do_else>
+        </do_else>
+        </do_if>
+        <do_else>
+        </do_else>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>

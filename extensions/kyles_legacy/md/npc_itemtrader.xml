@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<diff>
+  <!-- Этот блок оставляет запас станции игрока без изменений для торговцев, созданных на станциях игрока. -->
+  <add sel="/mdscript/cues/cue[@name='OnPlatformPopulation_Itemtrader']/actions/do_if[@value='$type == entitytype.trader']/do_elseif[@value='$actor.container.ispiratebase']" pos="before">
+    <do_elseif value="$actor.container.owner == faction.player">
+      <set_stock_reference entity="$actor" stock="'kyles_legacy_player_trader'" />
+    </do_elseif>
+  </add>
+
+  <!-- Этот блок направляет торговцев именно Буканьеров в отдельный запас с эксклюзивными T3-компонентами. -->
+  <add sel="/mdscript/cues/cue[@name='OnPlatformPopulation_Itemtrader']/actions/do_if[@value='$type == entitytype.trader']/do_elseif[@value='$actor.container.ispiratebase']" pos="before">
+    <do_elseif value="$actor.container.owner == faction.buccaneers">
+      <set_stock_reference entity="$actor" stock="'kyles_legacy_buc_trader'" />
+    </do_elseif>
+  </add>
+</diff>

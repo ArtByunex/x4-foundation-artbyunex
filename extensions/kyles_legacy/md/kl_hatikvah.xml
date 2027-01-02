@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mdscript name="kl_hatikvah">
+  <cues>
+    <!-- После завершения задания повышаем репутацию Хатиквы на +30. -->
+    <cue name="Set_Hatikvah_Reputation">
+      <conditions>
+        <event_cue_signalled cue="md.Story_Diplomacy_Intro.Pt10_Interloper"/>
+      </conditions>
+      <delay exact="3s"/>
+      <actions>
+        <set_faction_relation faction="faction.player" otherfaction="faction.hatikvah" value="1.0" reason="relationchangereason.missioncompleted"/>
+        <set_faction_relation faction="faction.hatikvah" otherfaction="faction.player" value="1.0" reason="relationchangereason.missioncompleted"/>
+        <debug_text text="'Kyle_Legacy: Hatikvah reputation hook fired. player=' + faction.player.relationto.{faction.hatikvah}.uivalue + ' Hatikvah=' + faction.hatikvah.relationto.{faction.player}.uivalue" filter="savegame"/>
+      </actions>
+    </cue>
+  </cues>
+</mdscript>
