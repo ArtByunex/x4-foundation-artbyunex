@@ -33,7 +33,7 @@
           <set_value name="$drop" exact="$drops.{$di}"/>
           <!-- Ракеты подбираются только при наличии свободного места. -->
           <do_if value="$drop.isclass.collectableammo">
-            <do_if value="$drop.ammo.macro.isclass.missile and player.ship.ammostorage.missile.free">
+            <do_if value="$drop.ammo.macro.isclass.missile and player.ship.ammostorage.missile.free gt 0">
               <collect_drop object="player.ship" drop="$drop"/>
             </do_if>
           </do_if>

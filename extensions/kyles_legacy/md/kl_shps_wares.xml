@@ -1,13 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mdscript name="kl_shps_wares">
   <cues>
-    <!-- Выдаёт игроку при старте чертежи Дао -->
-    <cue name="BlueprintsShipsStart" instantiate="true">
+    <cue name="Grant_Blueprints" instantiate="true">
       <conditions>
-        <event_game_started />
+        <event_cue_signalled />
       </conditions>
       <actions>
-        <add_blueprints wares="[ware.kl_ship_xen_h_ware]" />
+        <set_value name="$RewardWares" exact="event.param" />
+        <do_for_each name="$RewardWare" in="$RewardWares">
+          <do_if value="not player.blueprints.{$RewardWare}.any.exists">
+            <add_blueprints wares="$RewardWare" />
+            <debug_text text="'KL blueprint granted: ' + $RewardWare.name" filter="scripts" />
+          </do_if>
+        </do_for_each>
+      </actions>
+    </cue>
+
+    <cue name="Apply_Hyperion_Blueprints" instantiate="true">
+      <conditions>
+        <event_cue_signalled />
+      </conditions>
+      <actions>
+        <do_if value="event.param == faction.paranid">
+          <signal_cue_instantly cue="md.kl_shps_wares.Grant_Blueprints" param="[ware.ship_par_l_miner_solid_02_a, ware.ship_par_l_miner_liquid_02_a, ware.turret_ter_m_mining_01_mk1, ware.turret_ter_m_mining_02_mk1, ware.turret_ter_l_mining_01_mk1]" />
+        </do_if>
+      </actions>
+    </cue>
+
+    <cue name="Genesis_Blueprints" instantiate="true">
+      <conditions>
+        <event_cue_signalled cue="md.Story_Terraforming.Ch6_7_Complete" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.kl_shps_wares.Grant_Blueprints" param="[ware.module_trc_def_disc_01, ware.module_trc_def_tube_01, ware.turret_l_sting, ware.turret_l_dumbfire_raptor, ware.missile_malleus_dumbfire, ware.weapon_s_spark, ware.turret_m_stilet, ware.turret_m_vector]" />
+      </actions>
+    </cue>
+
+    <cue name="Genesis_Blueprints_Fallback" instantiate="true" checkinterval="10s">
+      <conditions>
+        <check_any>
+          <check_value value="ware.research_tf_tech.research.unlocked" />
+          <check_value value="md.Story_Terraforming.Ch6_7_Complete.state == cuestate.complete" />
+        </check_any>
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.kl_shps_wares.Grant_Blueprints" param="[ware.module_trc_def_disc_01, ware.module_trc_def_tube_01, ware.turret_l_sting, ware.turret_l_dumbfire_raptor, ware.missile_malleus_dumbfire, ware.weapon_s_spark, ware.turret_m_stilet, ware.turret_m_vector]" />
+      </actions>
+    </cue>
+
+    <cue name="XenonH_Claimed" instantiate="true">
+      <conditions>
+        <check_any>
+          <event_contained_object_changed_owner space="player.galaxy" owner="faction.player" />
+          <event_contained_object_changed_true_owner space="player.galaxy" owner="faction.player" />
+        </check_any>
+        <check_value value="event.param.macro.ismacro.{macro.ship_xen_l_terraformer_01_a_macro} or event.param.macro.ismacro.{macro.ship_xen_l_terraformer_01_b_macro} or event.param.macro.ismacro.{macro.kl_ship_xen_h_macro}" />
+      </conditions>
+      <actions>
+        <signal_cue_instantly cue="md.kl_shps_wares.Grant_Blueprints" param="[ware.kl_ship_xen_h_ware, ware.turret_l_chiron]" />
       </actions>
     </cue>
 
@@ -61,6 +111,7 @@
               <param name="RequesterCue" value="namespace" />
               <param name="DebugChance" value="0" />
             </run_actions>
+            <signal_cue_instantly cue="md.kl_shps_wares.Grant_Blueprints" param="[ware.turret_l_hulk, ware.turret_l_guided_kessler, ware.turret_l_dumbfire_caldera, ware.missile_trc_l_guided_01_mk1, ware.missile_trc_l_dumbfire_01_mk1]" />
             <debug_text text="'KL Freyr: корабль перешёл к игроку, защита корпуса снята.'" />
           </actions>
         </cue>
